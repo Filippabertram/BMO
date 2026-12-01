@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matematikken bag bollen</title>
+
+    <link rel="stylesheet" href="matematik.css">
+
+    <script src="matematik.js" defer></script>
+</head>
+<body>
+
+<main>
+    <h1>Matematikken bag bollen</h1>
+
+    <p>En bolle med ost er ikke bare en bolle med ost.
+        Der ligger matematik bag hver eneste bid.
+    </p>
+
+    <section id="bmo-calculator">
+
+        <h2>Beregn din BMO-score</h2>
+
+        <p>Giv bolle, ost og smør en karakter fra 1 til 5.</p>
+
+        <div class="rating-group">
+
+            <label for="bread">Bolle</label>
+
+            <input
+                    type="range"
+                    id="bread"
+                    min="1"
+                    max="5"
+                    step="0.5"
+                    value="5"
+            >
+
+            <span id="bread-value">5</span>
+
+        </div>
+
+        <div class="rating-group">
+
+            <label for="cheese">Ost</label>
+
+            <input
+                    type="range"
+                    id="cheese"
+                    min="1"
+                    max="5"
+                    step="0.5"
+                    value="4"
+            >
+
+            <span id="cheese-value">4</span>
+
+        </div>
+
+        <div class="rating-group">
+
+            <label for="butter">Smør</label>
+
+            <input
+                    type="range"
+                    id="butter"
+                    min="1"
+                    max="5"
+                    step="0.5"
+                    value="3"
+            >
+
+            <span id="butter-value">3</span>
+
+        </div>
+
+        <div class="score-result">
+
+            <h3>Din BMO-score</h3>
+
+            <span id="bmo-score">0.0</span>
+            <span>/ 5</span>
+
+        </div>
+
+    </section>
+</main>
+
+</body>
+</html>
