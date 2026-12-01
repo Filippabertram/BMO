@@ -1,0 +1,856 @@
+
+:root {
+    --cream: #F7F1E5;
+    --paper: #FFFDF9;
+    --ink: #30251E;
+    --muted: #6B5A4C;
+    --orange: #B84217;
+    --accent: #FF642E;
+    --line: #E4DACB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    line-height: 1.55;
+}
+
+.bmo-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px 40px;
+}
+
+
+/* OVERSKRIFTER OG TEKST */
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 7vw, 5rem);
+    color: var(--orange);
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+h3 {
+    font-size: 23px;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+a {
+    color: var(--orange);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: 14px;
+}
+
+
+/* INTRODUKTION */
+
+.intro {
+    padding: 42px 0 30px;
+    max-width: 780px;
+}
+
+.intro > p:not(.eyebrow) {
+    font-size: 18px;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-weight: bold;
+}
+
+.section-links a {
+    text-decoration: none;
+}
+
+.section-links a:hover {
+    text-decoration: underline;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* SIDENS SEKTIONER */
+
+.panel {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    padding: 30px;
+}
+
+
+/* BEREGNERNE */
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+    align-items: stretch;
+}
+
+.calculator {
+    background-color: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 24px;
+    min-width: 0;
+}
+
+
+/* SLIDERS */
+
+.rating-group {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.rating-group label {
+    font-weight: bold;
+}
+
+.rating-group output {
+    font-weight: bold;
+    text-align: right;
+}
+
+input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--orange);
+    cursor: pointer;
+}
+
+
+/* RESULTATER */
+
+.score-result {
+    background-color: var(--orange);
+    color: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 22px 0 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.score-result strong {
+    font-size: 32px;
+    white-space: nowrap;
+}
+
+.score-result small {
+    font-size: 16px;
+}
+
+
+/* MELLEMREGNINGER */
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calculation-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    font-size: 15px;
+    margin: 16px 0;
+}
+
+.calculation-details dd {
+    margin: 0;
+    text-align: right;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+
+/* MATEMATISKE FORMLER */
+
+.formula {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    font-family: Cambria, Georgia, serif;
+    font-size: 16px;
+}
+
+.fraction-formula {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.fraction > span:first-child {
+    border-bottom: 1px solid currentColor;
+    padding: 0 5px 3px;
+}
+
+.fraction > span:last-child {
+    padding-top: 3px;
+}
+
+
+/* KNAPPER */
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.secondary {
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 1px solid #B9A694;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: bold;
+}
+
+.secondary:hover:not(:disabled) {
+    background-color: #EEE2D0;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+
+/* SØGNING OG FILTRERING */
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.filters label {
+    display: grid;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.filters input,
+.filters select {
+    background-color: white;
+    border: 1px solid #B9A694;
+    border-radius: 8px;
+    padding: 10px;
+    width: 100%;
+    min-width: 0;
+    color: var(--ink);
+}
+
+.history-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.history-toggle input {
+    accent-color: var(--orange);
+}
+
+#data-source {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+#review-count {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* ANMELDELSESTABEL */
+
+.table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    background-color: var(--orange);
+    color: white;
+    font-weight: bold;
+}
+
+th:first-child,
+td:first-child,
+th:nth-child(2),
+td:nth-child(2) {
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #F6EFE3;
+}
+
+tbody tr:hover {
+    background-color: #F0E3D0;
+}
+
+.score-cell {
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.detail-button {
+    border: none;
+    background-color: transparent;
+    color: var(--orange);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+
+/* SIDESKIFT I TABELLEN */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+
+/* VÆGTFORDELING */
+
+.weight-item {
+    margin: 12px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.weight-bar {
+    height: 13px;
+    background-color: #E4DACB;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.weight-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.bread-weight {
+    background-color: #FF642E;
+}
+
+.cheese-weight {
+    background-color: #EFB84F;
+}
+
+.butter-weight {
+    background-color: #C7A47A;
+}
+
+.coffee-weight {
+    background-color: #886047;
+}
+
+.sweet-weight {
+    background-color: #C58F76;
+}
+
+
+/* EKSEMPLER PÅ STRAFPOINT */
+
+.example-score {
+    color: var(--orange);
+    font-size: 24px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 18px 0;
+}
+
+
+/* DETALJEVISNING */
+
+dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: 85vh;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background-color: var(--paper);
+    color: var(--ink);
+    padding: 24px;
+}
+
+dialog::backdrop {
+    background-color: #30251E80;
+}
+
+.close-dialog {
+    margin-bottom: 20px;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 18px;
+    font-size: 14px;
+}
+
+
+/* MOBILTILPASNING */
+
+@media (max-width: 720px) {
+
+    .bmo-page {
+        padding: 14px;
+    }
+
+    .calculator-grid,
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .calculator {
+        padding: 16px;
+    }
+
+    .intro {
+        padding-top: 22px;
+    }
+
+    .score-result strong {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+}
+/* ==========================================
+   BMO-BASEN - SIDESTRUKTUR
+   ========================================== */
+
+body {
+    background-color: #FFFFFF;
+}
+
+.bmo-page {
+    max-width: 100%;
+    padding: 0;
+}
+
+
+/* INTRODUKTION */
+
+.intro {
+    background-color: var(--cream);
+    max-width: 100%;
+    margin: 0;
+    padding: 65px 24px 45px;
+    text-align: center;
+}
+
+
+/* LILLE TEKST OVER OVERSKRIFTEN */
+
+.intro .subtitle {
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+
+/* BMO-BASEN OVERSKRIFT */
+
+.intro h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 7vw, 64px);
+    font-weight: normal;
+    color: var(--orange);
+    letter-spacing: 0;
+    margin-bottom: 30px;
+}
+
+
+/* FORKLARENDE TEKST */
+
+.intro-text {
+    max-width: 605px;
+    margin: 0 auto;
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.intro-text p {
+    margin-bottom: 30px;
+}
+
+.intro-text ul {
+    padding-left: 32px;
+    margin-top: -20px;
+    margin-bottom: 0;
+}
+
+
+/* SIDENS SEKTIONER */
+
+.panel {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 0;
+}
+
+
+/* CENTREREDE OVERSKRIFTER */
+
+.panel > h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    color: var(--orange);
+}
+
+.panel > p {
+    text-align: center;
+}
+
+.eyebrow {
+    display: none;
+}
+
+
+/* BEREGNERNE */
+
+.calculator {
+    background-color: var(--cream);
+}
+
+
+/* DET NØRDEDE HJØRNE */
+
+#noerdede-hjoerne {
+    background-color: var(--cream);
+    max-width: 100%;
+    margin-bottom: 0;
+    padding: 60px max(24px, calc((100% - 1140px) / 2));
+}
+
+#noerdede-hjoerne .calculator {
+    background-color: #FFFFFF;
+}
+
+
+/* MOBILTILPASNING */
+
+@media (max-width: 720px) {
+
+    .intro {
+        padding: 40px 20px;
+    }
+
+    .intro-text {
+        font-size: 16px;
+    }
+
+    .panel {
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    .panel > h2 {
+        font-size: 28px;
+    }
+
+    #noerdede-hjoerne {
+        padding: 40px 20px;
+    }
+
+}
+/* ==========================================
+   JUSTERING AF BMO- OG KIT-BEREGNERE
+   ========================================== */
+
+@media (min-width: 721px) {
+
+    #bmo-calculator .score-result {
+        margin-top: 132px;
+    }
+
+}
+
+#bmo-calculator,
+#kit-calculator {
+    display: flex;
+    flex-direction: column;
+}
+
+#bmo-reset,
+#kit-reset {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+
+/* ==========================================
+   DESIGN AF DETALJEVINDUE
+   ========================================== */
+
+#review-dialog {
+    padding: 28px;
+}
+
+/* Placering af luk-knappen */
+
+#review-dialog form {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#review-dialog .close-dialog {
+    margin-bottom: 10px;
+}
+
+/* Bageriets navn */
+
+#detail-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: var(--orange);
+    margin-bottom: 24px;
+}
+
+
+/* Instagram-knap */
+
+#detail-link:not([hidden]) {
+    display: block;
+    background-color: var(--orange);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#detail-link:hover {
+    background-color: #963612;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   FÆLLES NAVIGATION
+   ========================================== */
+
+.header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E4DACB;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATIONENS PLACERING */
+
+.header .navigation {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+/* LOGO */
+
+.header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #30251E;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.header .logo span {
+    color: #B84217;
+}
+
+/* NAVIGATIONSLINKS */
+
+.header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.header .nav-links a {
+    color: #30251E;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+
+    transition: color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* HOVER-EFFEKT */
+
+.header .nav-links a:hover {
+    color: #B84217;
+}
+
+/* AKTIV SIDE */
+
+.header .nav-links a.active {
+    color: #B84217;
+    border-bottom-color: #B84217;
+    font-weight: bold;
+}
+
+/* MOBILTILPASNING */
+
+@media (max-width: 900px) {
+
+    .header .navigation {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .header .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .header .nav-links a {
+        font-size: 14px;
+    }
+
+    .header .logo {
+        font-size: 22px;
+    }
+
+}
