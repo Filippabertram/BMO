@@ -5,6 +5,7 @@
 
 // API-forbindelse tilføjes senere
 const API_URL = "http://127.0.0.1:3000/api/reviews";
+const API_URL="http://127.0.0.1:3000/api/anmeldeser";
 
 // ==========================================
 // HJÆLPEFUNKTIONER
@@ -874,9 +875,24 @@ getElement("next-page").addEventListener(
     }
 );
 
+// Tabel
+const bedsteCafe = document.getElementById("bedstecafe");
+new Chart(bedsteCafe, {
+    type: "bar",
+    data: {
+        labels: ["Café 1", "Café 2", "Café 3"],
+        datasets: [{
+            label: "Bedømmelse",
+            data: [5.8, 5.6, 5.4],
+            backgroundColor: "orange"
+        }]
+    }
+});
+
 
 // ==========================================
 // START HJEMMESIDEN
 // ==========================================
 
 loadReviews();
+

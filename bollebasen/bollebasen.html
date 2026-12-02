@@ -613,6 +613,24 @@
     </a>
 
 </dialog>
+<canvas id="myChart"></canvas>
+<script>
+    fetch("/api/data")
+    .then(response => response.json())
+    .then(data => {
+        new Chart(document.getElemenyById("myChart"), {
+            type: "bar",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "",
+                    data: [],
+                    backgroundColour: ""
+                }]
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
