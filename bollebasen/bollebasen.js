@@ -926,7 +926,7 @@ fetch(API_URL)
         new Chart(document.getElementById("bedsteOst"), {
             type: "bar",
             data: {
-                labels: top3.map(ost => ost.navn),
+                labels: top3.map(ost => ost.navn.split("fra")),
                 datasets: [{
                     label: "Bedømmelse",
                     data: top3.map(ost => ost.score.toFixed(2)),
