@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="bollebasen.css">
     <script src="bollebasen.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -93,7 +94,6 @@
 
     <section id="beregnere" class="panel">
 
-        <p class="eyebrow">01 / PRØV SELV</p>
 
         <h2>Beregn din egen score</h2>
 
@@ -276,7 +276,6 @@
 
     <section id="anmeldelser" class="panel">
 
-        <p class="eyebrow">02 / ANMELDELSER</p>
 
         <h2>Find din favorit</h2>
 
@@ -393,13 +392,35 @@
         </p>
 
     </section>
+    <section class="panel">
+
+        <h2>BMO Top 3</h2>
+       <div class="diagrammer">
+         <div class="diagram">
+             <h3>Top 3 Bedste caféer</h3>
+           <canvas id="bedsteCafe"></canvas>
+          </div>
+
+        <div class="diagram">
+          <h3>Top 3 billigeste caféer</h3>
+           <canvas id= "billigsteCafe"></canvas>
+           </div>
+
+         <div class= "diagram">
+             <h3>Top 3 bedste oste</h3>
+             <canvas id="bedsteOst"></canvas>
+
+         </div>
+       </div>
+
+    </section>
+
 
 
     <!-- DET NØRDEDE HJØRNE -->
 
     <section id="noerdede-hjoerne" class="panel">
 
-        <p class="eyebrow">03 / DET NØRDEDE HJØRNE</p>
 
         <h2>Matematikken bag bollen</h2>
 
@@ -613,6 +634,9 @@
     </a>
 
 </dialog>
+<canvas id="myChart"></canvas>
+
+
 
 </body>
 </html>

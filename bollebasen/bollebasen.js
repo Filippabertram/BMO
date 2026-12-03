@@ -3,9 +3,8 @@
 // BMO-BASEN
 // ==========================================
 
-// API-forbindelse tilføjes senere
+// API-forbindelse
 const API_URL = "http://127.0.0.1:3000/api/reviews";
-
 // ==========================================
 // HJÆLPEFUNKTIONER
 // ==========================================
@@ -52,23 +51,19 @@ function calculateScore(ratings, weights) {
     // Beregn vægtet gennemsnit
     const average = weightedSum / totalWeight;
 
-    // Find højeste og laveste karakter
     const highest = Math.max(...ratings);
 
     const lowest = Math.min(...ratings);
 
-    // Beregn forskellen
     const difference = highest - lowest;
 
     // Beregn strafpoint
     const penalty = difference / (2 * totalWeight);
 
-    // Saml formlen i én brøk
-    const score =
-        (2 * weightedSum - difference) /
-        (2 * totalWeight);
+    // Beregn den samlede score
+    const score = average - penalty;
 
-    // Afrund den endelige score
+
     const rounded =
         Math.round(score * 10 + 1e-10) / 10;
 
@@ -88,7 +83,7 @@ function calculateScore(ratings, weights) {
 
 
 // ==========================================
-// GENANVENDELIG BEREGNER
+// BMO- og KIT-beregnere
 // ==========================================
 
 function setupCalculator(mode, ids, weights) {
@@ -261,17 +256,6 @@ let currentPage = 1;
 
 const pageSize = 12;
 
-const scoreKeys = [
-
-    "bread",
-    "butter",
-    "cheese",
-    "coffee",
-    "sweet",
-    "bmo_score",
-    "kit_score"
-
-];
 
 
 // ==========================================
@@ -390,7 +374,7 @@ function renderReviews() {
     const visibleReviews = filtered.slice(start, end);
 
 
-    // Hent tabellen
+    // Find og tøm tabellens indhold
 
     const tbody = getElement("review-rows");
 
@@ -432,7 +416,11 @@ function renderReviews() {
 
             const cell = document.createElement("td");
 
-            cell.textContent = value ?? "–";
+            if (value === null || value === undefined) {
+                cell.textContent = "–";
+            } else {
+                cell.textContent = value;
+            }
 
 
             // Fremhæv BMO og KIT
@@ -679,17 +667,17 @@ function createCityFilter() {
 
     // Find unikke byer
 
-    const cities = [
+    const cities = [];
 
-        ...new Set(
+    for (let i = 0; i < reviews.length; i++) {
 
-            reviews.map(review => review.city_name)
-                .filter(Boolean)
+        const city = reviews[i].city_name;
 
-        )
+        if (city && !cities.includes(city)) {
+            cities.push(city);
+        }
 
-    ];
-
+    }
 
     // Sorter byerne alfabetisk
 
@@ -734,7 +722,7 @@ async function loadReviews() {
             throw new Error("Kunne ikke hente anmeldelser");
         }
 
-        // Konverter JSON til JavaScript
+        // Konverter JSON til et JavaScript-array
         const data = await response.json();
 
         // Kontrollér dataformatet
@@ -742,7 +730,7 @@ async function loadReviews() {
             throw new Error("Ugyldigt dataformat");
         }
 
-        // Gem anmeldelserne
+
         reviews = data;
 
         // Vis datakilden
@@ -752,11 +740,10 @@ async function loadReviews() {
         // Vis antal hentede anmeldelser i Console
         console.log("Antal hentede anmeldelser:", reviews.length);
 
-        // Opret byfilter
         createCityFilter();
 
-        // Vis anmeldelserne i tabellen
         renderReviews();
+
 
     } catch (error) {
 
@@ -873,10 +860,82 @@ getElement("next-page").addEventListener(
 
     }
 );
+// Tabel - Top 3 bedste caféer
 
+fetch("http://127.0.0.1:3000/api/anmeldeser")
+    .then(response => response.json())
+    .then(data => {
 
-// ==========================================
-// START HJEMMESIDEN
-// ==========================================
+        const top3 = data
+            .filter(cafe => Number(cafe.is_newest) === 1)
+            .sort((a, b) => b.bmo_score - a.bmo_score)
+            .slice(0, 3);
 
+        new Chart(document.getElementById("bedsteCafe"), {
+            type: "bar",
+            data: {
+                labels: top3.map(cafe => cafe.location_name),
+                datasets: [{
+                    label: "Bedømmelse",
+                    data: top3.map(cafe => Number(cafe.bmo_score)),
+                    backgroundColor: "orange"
+                }]
+            }
+        });
+    });
+
+fetch("http://127.0.0.1:3000/api/anmeldeser")
+    .then(response => response.json())
+    .then(data =>{
+        const top3 = data.filter(cafe => Number(cafe.is_newest) === 1
+            && Number(cafe.bmo_price)>0)
+            .sort((a,b)=> a.bmo_price - b.bmo_price)
+            .slice(0,3);
+        new Chart(document.getElementById("billigsteCafe"), {
+            type: "bar",
+            data: {
+                labels: top3.map(cafe => cafe.location_name),
+            datasets:[{
+                label: "Pris i kr.",
+            data: top3.map(cafe => Number (cafe.bmo_price)),
+            backgroundColor: "orange"
+
+        }]
+    }
+        });
+    });
+fetch("http://127.0.0.1:3000/api/anmeldeser")
+    .then(response =>response.json())
+    .then(data => {
+        const oste = {};
+        data.forEach(ost => {
+            if (!oste[ost.cheese_name]) {
+                oste[ost.cheese_name]=[];
+
+            }
+                oste[ost.cheese_name].push(Number(ost.cheese));
+
+});
+        const top3 =Object.keys(oste).map(navn => ({
+            navn: navn,
+            score: oste[navn].reduce((a,b) => a+b,0)
+            / oste[navn].length
+        }))
+            .sort((a,b)=> b.score - a.score)
+            .slice(0,3);
+        new Chart(document.getElementById("bedsteOst"), {
+            type: "bar",
+            data: {
+                labels: top3.map(ost => ost.navn),
+                datasets: [{
+                    label: "Bedømmelse",
+                    data: top3.map(ost => ost.score.toFixed(2)),
+                    backgroundColor: "orange"
+                }]
+            }
+        });
+});
+
+// Hent anmeldelser når siden indlæses
 loadReviews();
+

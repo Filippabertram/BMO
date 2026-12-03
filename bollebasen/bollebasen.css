@@ -15,7 +15,7 @@
 
 body {
     margin: 0;
-    background-color: var(--cream);
+    background-color: #FFFFFF;
     color: var(--ink);
     font-family: Arial, sans-serif;
     line-height: 1.55;
@@ -77,28 +77,6 @@ a {
     font-size: 18px;
 }
 
-.eyebrow {
-    color: var(--orange);
-    font-weight: bold;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.section-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    font-weight: bold;
-}
-
-.section-links a {
-    text-decoration: none;
-}
-
-.section-links a:hover {
-    text-decoration: underline;
-}
 
 html {
     scroll-behavior: smooth;
@@ -439,20 +417,6 @@ tbody tr:hover {
 }
 
 
-/* EKSEMPLER PÅ STRAFPOINT */
-
-.example-score {
-    color: var(--orange);
-    font-size: 24px;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid var(--line);
-    margin: 18px 0;
-}
-
-
 /* DETALJEVISNING */
 
 dialog {
@@ -522,10 +486,6 @@ footer {
 /* ==========================================
    BMO-BASEN - SIDESTRUKTUR
    ========================================== */
-
-body {
-    background-color: #FFFFFF;
-}
 
 .bmo-page {
     max-width: 100%;
@@ -612,9 +572,7 @@ body {
     text-align: center;
 }
 
-.eyebrow {
-    display: none;
-}
+
 
 
 /* BEREGNERNE */
@@ -854,3 +812,32 @@ body {
     }
 
 }
+/* Top 3 diagrammer */
+
+.diagrammer {
+    display: flex;
+    gap: 20px;
+}
+
+.diagram {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+/* Top 3 diagrammer */
+
+.diagrammer {
+    display: flex;
+    gap: 20px;
+}
+
+.diagram {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.diagram canvas {
+    width: 100%;
+}
+
