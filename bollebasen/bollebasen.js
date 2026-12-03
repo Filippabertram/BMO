@@ -5,8 +5,6 @@
 
 // API-forbindelse
 const API_URL = "http://127.0.0.1:3000/api/reviews";
-const API_URL="http://127.0.0.1:3000/api/anmeldeser";
-
 // ==========================================
 // HJÆLPEFUNKTIONER
 // ==========================================
@@ -746,6 +744,7 @@ async function loadReviews() {
 
         renderReviews();
 
+
     } catch (error) {
 
         console.error(error);
@@ -861,21 +860,81 @@ getElement("next-page").addEventListener(
 
     }
 );
+// Tabel - Top 3 bedste caféer
 
-// Tabel
-const bedsteCafe = document.getElementById("bedstecafe");
-new Chart(bedsteCafe, {
-    type: "bar",
-    data: {
-        labels: ["Café 1", "Café 2", "Café 3"],
-        datasets: [{
-            label: "Bedømmelse",
-            data: [5.8, 5.6, 5.4],
+fetch("http://127.0.0.1:3000/api/anmeldeser")
+    .then(response => response.json())
+    .then(data => {
+
+        const top3 = data
+            .filter(cafe => Number(cafe.is_newest) === 1)
+            .sort((a, b) => b.bmo_score - a.bmo_score)
+            .slice(0, 3);
+
+        new Chart(document.getElementById("bedsteCafe"), {
+            type: "bar",
+            data: {
+                labels: top3.map(cafe => cafe.location_name),
+                datasets: [{
+                    label: "Bedømmelse",
+                    data: top3.map(cafe => Number(cafe.bmo_score)),
+                    backgroundColor: "orange"
+                }]
+            }
+        });
+    });
+
+fetch("http://127.0.0.1:3000/api/anmeldeser")
+    .then(response => response.json())
+    .then(data =>{
+        const top3 = data.filter(cafe => Number(cafe.is_newest) === 1
+            && Number(cafe.bmo_price)>0)
+            .sort((a,b)=> a.bmo_price - b.bmo_price)
+            .slice(0,3);
+        new Chart(document.getElementById("billigsteCafe"), {
+            type: "bar",
+            data: {
+                labels: top3.map(cafe => cafe.location_name),
+            datasets:[{
+                label: "Pris i kr.",
+            data: top3.map(cafe => Number (cafe.bmo_price)),
             backgroundColor: "orange"
+
         }]
     }
-});
+        });
+    });
+fetch("http://127.0.0.1:3000/api/anmeldeser")
+    .then(response =>response.json())
+    .then(data => {
+        const oste = {};
+        data.forEach(ost => {
+            if (!oste[ost.cheese_name]) {
+                oste[ost.cheese_name]=[];
 
+            }
+                oste[ost.cheese_name].push(Number(ost.cheese));
+
+});
+        const top3 =Object.keys(oste).map(navn => ({
+            navn: navn,
+            score: oste[navn].reduce((a,b) => a+b,0)
+            / oste[navn].length
+        }))
+            .sort((a,b)=> b.score - a.score)
+            .slice(0,3);
+        new Chart(document.getElementById("bedsteOst"), {
+            type: "bar",
+            data: {
+                labels: top3.map(ost => ost.navn),
+                datasets: [{
+                    label: "Bedømmelse",
+                    data: top3.map(ost => ost.score.toFixed(2)),
+                    backgroundColor: "orange"
+                }]
+            }
+        });
+});
 
 // Hent anmeldelser når siden indlæses
 loadReviews();

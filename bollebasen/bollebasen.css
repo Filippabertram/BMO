@@ -812,3 +812,32 @@ footer {
     }
 
 }
+/* Top 3 diagrammer */
+
+.diagrammer {
+    display: flex;
+    gap: 20px;
+}
+
+.diagram {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+/* Top 3 diagrammer */
+
+.diagrammer {
+    display: flex;
+    gap: 20px;
+}
+
+.diagram {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.diagram canvas {
+    width: 100%;
+}
+

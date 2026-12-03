@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="bollebasen.css">
     <script src="bollebasen.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -391,6 +392,29 @@
         </p>
 
     </section>
+    <section class="panel">
+
+        <h2>BMO Top 3</h2>
+       <div class="diagrammer">
+         <div class="diagram">
+             <h3>Top 3 Bedste caféer</h3>
+           <canvas id="bedsteCafe"></canvas>
+          </div>
+
+        <div class="diagram">
+          <h3>Top 3 billigeste caféer</h3>
+           <canvas id= "billigsteCafe"></canvas>
+           </div>
+
+         <div class= "diagram">
+             <h3>Top 3 bedste oste</h3>
+             <canvas id="bedsteOst"></canvas>
+
+         </div>
+       </div>
+
+    </section>
+
 
 
     <!-- DET NØRDEDE HJØRNE -->
@@ -611,23 +635,8 @@
 
 </dialog>
 <canvas id="myChart"></canvas>
-<script>
-    fetch("/api/data")
-    .then(response => response.json())
-    .then(data => {
-        new Chart(document.getElemenyById("myChart"), {
-            type: "bar",
-            data: {
-                labels: [],
-                datasets: [{
-                    label: "",
-                    data: [],
-                    backgroundColour: ""
-                }]
-            }
-        });
-    });
-</script>
+
+
 
 </body>
 </html>
