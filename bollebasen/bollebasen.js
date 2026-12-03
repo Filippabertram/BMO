@@ -862,7 +862,7 @@ getElement("next-page").addEventListener(
 );
 // Tabel - Top 3 bedste caféer
 
-fetch("http://127.0.0.1:3000/api/anmeldeser")
+fetch(API_URL)
     .then(response => response.json())
     .then(data => {
 
@@ -884,7 +884,7 @@ fetch("http://127.0.0.1:3000/api/anmeldeser")
         });
     });
 
-fetch("http://127.0.0.1:3000/api/anmeldeser")
+fetch(API_URL)
     .then(response => response.json())
     .then(data =>{
         const top3 = data.filter(cafe => Number(cafe.is_newest) === 1
@@ -904,7 +904,7 @@ fetch("http://127.0.0.1:3000/api/anmeldeser")
     }
         });
     });
-fetch("http://127.0.0.1:3000/api/anmeldeser")
+fetch(API_URL)
     .then(response =>response.json())
     .then(data => {
         const oste = {};

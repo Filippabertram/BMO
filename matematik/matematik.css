@@ -5,3 +5,88 @@ body {
 h1 {
     color: #FF642E;
 }
+
+.weight-distribution {
+    margin-top: 30px;
+}
+
+.weight-item {
+    margin-bottom: 15px;
+}
+
+.weight-bar {
+    width: 100%;
+    max-width: 500px;
+    height: 20px;
+    background-color: #E5DDCE;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.weight-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.bread-weight {
+    width: 50%;
+    background-color: #FF642E;
+}
+
+.cheese-weight {
+    width: 33.3333%;
+    background-color: #EFB84F;
+}
+
+.butter-weight {
+    width: 16.6667%;
+    background-color: #C7A47A;
+}
+
+
+.kit-bread-weight {
+    width: 33.3333%;
+    background-color: #FF642E;
+}
+
+.kit-cheese-weight {
+    width: 22.2222%;
+    background-color: #EFB84F;
+}
+
+.kit-butter-weight {
+    width: 11.1111%;
+    background-color: #C7A47A;
+}
+
+.kit-coffee-weight {
+    width: 11.1111%;
+    background-color: #886047;
+}
+
+.kit-sweet-weight {
+    width: 22.2222%;
+    background-color: #C58F76;
+}
+
+.comparison-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.comparison-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+#balance-comparison {
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .comparison-container {
+        grid-template-columns: 1fr;
+    }
+}

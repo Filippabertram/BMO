@@ -27,7 +27,6 @@ body {
     padding: 24px 40px;
 }
 
-
 /* OVERSKRIFTER OG TEKST */
 
 h1, h2, h3, h4 {
@@ -64,8 +63,6 @@ a {
 .small {
     font-size: 14px;
 }
-
-
 /* INTRODUKTION */
 
 .intro {
@@ -77,11 +74,9 @@ a {
     font-size: 18px;
 }
 
-
 html {
     scroll-behavior: smooth;
 }
-
 
 /* SIDENS SEKTIONER */
 
@@ -111,7 +106,6 @@ html {
     padding: 24px;
     min-width: 0;
 }
-
 
 /* SLIDERS */
 
