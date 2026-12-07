@@ -1,158 +1,253 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Anmeldelser | Bolle med Ost</title>
 
     <link rel="stylesheet" href="anmeldelser.css">
-    <script src="anmeldelser.js" defer></script>
+
 </head>
+
 <body>
-
-<!-- NAVIGATION -->
-<header class="header">
-    <nav class="navigation">
-
-        <a href="../forside/index.html" class="logo">
-            BOLLE <span>MED OST</span>
-        </a>
-
-        <ul class="nav-links">
-            <li><a href="../forside/index.html">Hjem</a></li>
-            <li><a href="anmeldelser.html" class="active">Anmeldelser</a></li>
-            <li><a href="../kort/kort.html">Bollemap</a></li>
-            <li><a href="../bollebasen/bollebasen.html">Bollebasen</a></li>
-            <li><a href="../community/community.html">Community</a></li>
-        </ul>
-
-    </nav>
-</header>
-
 
 <main>
 
-    <!-- INTRODUKTION -->
-    <section class="review-hero">
+    <!-- NAVIGATION -->
 
-        <p class="eyebrow">DANMARKS BEDSTE BMO</p>
+    <header class="header">
 
-        <h1>Anmeldelser</h1>
+        <nav class="navigation">
+
+            <ul class="nav-links nav-left">
+                <li><a href="../forside/index.html">Hjem</a></li>
+                <li><a href="anmeldelser.html" class="active">Anmeldelser</a></li>
+                <li><a href="../kort/kort.html">Bollemap</a></li>
+            </ul>
+
+            <div class="logo">
+                <a href="../forside/index.html">BOLLE MED OST</a>
+            </div>
+
+            <ul class="nav-links nav-right">
+                <li><a href="../bollebasen/bollebasen.html">Bollebasen</a></li>
+                <li><a href="../community/community.html">Community</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- INTRO -->
+
+    <section class="review-intro">
+
+        <p class="eyebrow">VORES BMO-UNIVERS</p>
+
+        <h1>Vi har taget en bid af Danmark.</h1>
 
         <p>
-            Vi tager på jagt efter Danmarks bedste bolle med ost.
-            Her kan du se vores anmeldelser og finde de steder,
-            der serverer de bedste BMO'er.
+            Her samler vi vores oplevelser med Danmarks
+            boller med ost. Fra små lokale bagerier til
+            populære caféer.
         </p>
 
     </section>
 
 
-    <!-- TOP 5 -->
-    <section class="top-five">
+    <!-- OPSLAGSTAVLE -->
 
-        <p class="eyebrow">VORES FAVORITTER</p>
+    <section class="board-section">
 
-        <h2>De 5 bedste i Danmark</h2>
+        <div class="corkboard">
 
-        <p>
-            Her finder du de fem steder, der indtil videre
-            har fået de højeste BMO-scorer.
-        </p>
+            <!-- OVERSKRIFT PÅ OPSLAGSTAVLEN -->
 
-        <div class="top-five-grid">
+            <div class="board-heading">
 
-            <article class="top-card">
-                <span class="ranking">01</span>
-                <img src="bageri1.jpg" alt="BMO fra bageri">
-                <h3>Bageriets navn</h3>
-                <p>By eller område</p>
-                <p class="score">BMO-score: 5,8</p>
-                <a href="#alle-anmeldelser">Læs anmeldelse</a>
+                <span>VORES</span>
+
+                <h2>Anmeldelser</h2>
+
+                <div class="orange-line"></div>
+
+            </div>
+
+
+            <!-- ANMELDELSE 1 -->
+
+            <article class="review-card review-one">
+
+                <div class="pin"></div>
+
+                <div class="polaroid-image">
+                    <img src="../forside/images/bmo-apollo.jpg"
+                         alt="Bolle med ost fra Bageriet Apollo">
+                </div>
+
+                <div class="polaroid-text">
+                    <h3>Bageriet Apollo</h3>
+
+                    <p class="location">📍 København</p>
+                </div>
+
             </article>
 
-            <article class="top-card">
-                <span class="ranking">02</span>
-                <img src="bageri2.jpg" alt="BMO fra bageri">
-                <h3>Bageriets navn</h3>
-                <p>By eller område</p>
-                <p class="score">BMO-score: 5,6</p>
-                <a href="#alle-anmeldelser">Læs anmeldelse</a>
+
+            <article class="note-card note-one">
+
+                <div class="tape"></div>
+
+                <h3>Bageriet Apollo</h3>
+
+                <div class="stars">★★★★☆</div>
+
+                <p>
+                    En klassisk bolle med ost,
+                    men med rigtig god smag.
+                </p>
+
+                <span class="note-arrow">↗</span>
+
             </article>
 
-            <article class="top-card">
-                <span class="ranking">03</span>
-                <img src="bageri3.jpg" alt="BMO fra bageri">
-                <h3>Bageriets navn</h3>
-                <p>By eller område</p>
-                <p class="score">BMO-score: 5,4</p>
-                <a href="#alle-anmeldelser">Læs anmeldelse</a>
+
+            <!-- ANMELDELSE 2 -->
+
+            <article class="review-card review-two">
+
+                <div class="pin"></div>
+
+                <div class="polaroid-image">
+                    <img src="../forside/images/bmo-juno.jpg"
+                         alt="Bolle med ost fra Juno">
+                </div>
+
+                <div class="polaroid-text">
+                    <h3>Juno the Bakery</h3>
+
+                    <p class="location">📍 København</p>
+                </div>
+
             </article>
 
-            <article class="top-card">
-                <span class="ranking">04</span>
-                <img src="bageri4.jpg" alt="BMO fra bageri">
-                <h3>Bageriets navn</h3>
-                <p>By eller område</p>
-                <p class="score">BMO-score: 5,2</p>
-                <a href="#alle-anmeldelser">Læs anmeldelse</a>
+
+            <article class="note-card note-two">
+
+                <div class="tape"></div>
+
+                <h3>Juno the Bakery</h3>
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Luftig bolle, god ost
+                    og et hyggeligt sted.
+                </p>
+
+                <span class="note-arrow">↗</span>
+
             </article>
 
-            <article class="top-card">
-                <span class="ranking">05</span>
-                <img src="bageri5.jpg" alt="BMO fra bageri">
-                <h3>Bageriets navn</h3>
-                <p>By eller område</p>
-                <p class="score">BMO-score: 5,0</p>
-                <a href="#alle-anmeldelser">Læs anmeldelse</a>
+
+            <!-- ANMELDELSE 3 -->
+
+            <article class="note-card note-three">
+
+                <div class="pin"></div>
+
+                <h3>Hart Bageri</h3>
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Sprød, luftig og med
+                    masser af smag.
+                </p>
+
+                <span class="note-arrow">↗</span>
+
             </article>
+
+
+            <article class="review-card review-three">
+
+                <div class="pin"></div>
+
+                <div class="polaroid-image">
+                    <img src="../forside/images/bmo-hart.jpg"
+                         alt="BMO fra Hart Bageri">
+                </div>
+
+                <div class="polaroid-text">
+                    <h3>Hart Bageri</h3>
+
+                    <p class="location">📍 København</p>
+                </div>
+
+            </article>
+
+
+            <!-- ANMELDELSE 4 -->
+
+            <article class="note-card note-four">
+
+                <div class="pin"></div>
+
+                <h3>Andersen & Maillard</h3>
+
+                <div class="stars">★★★★☆</div>
+
+                <p>
+                    Moderne bageri med
+                    en virkelig god bolle med ost.
+                </p>
+
+                <span class="note-arrow">↗</span>
+
+            </article>
+
+
+            <!-- LILLE DEKORATION -->
+
+            <div class="little-note">
+                <span>♡</span>
+                <p>God ost. Godt brød.</p>
+            </div>
 
         </div>
 
     </section>
 
 
-    <!-- ALLE ANMELDELSER -->
-    <section class="all-reviews" id="alle-anmeldelser">
+    <!-- FOOTER -->
 
-        <h2>Alle vores anmeldelser</h2>
+    <footer class="footer">
 
-        <p>
-            Gå på opdagelse i vores besøg hos forskellige
-            bagerier og caféer rundt omkring i Danmark.
-        </p>
+        <h2>BOLLE MED OST</h2>
 
-        <div class="review-list" id="review-list">
+        <p>En hyldest til Danmarks brødkultur.</p>
 
+        <div class="footer-links">
 
+            <a href="../forside/index.html">Hjem</a>
+            <a href="anmeldelser.html">Anmeldelser</a>
+            <a href="../kort/kort.html">Bollemap</a>
+            <a href="../bollebasen/bollebasen.html">Bollebasen</a>
+            <a href="../community/community.html">Community</a>
 
         </div>
 
-    </section>
+        <p class="copyright">© 2026 Bolle med Ost</p>
+
+    </footer>
 
 </main>
 
-
-<!-- FOOOTER -->
-<footer class="footer">
-
-    <h2>BOLLE MED OST</h2>
-
-    <p>En hyldest til Danmarks brødkultur.</p>
-
-    <div class="footer-links">
-        <a href="../forside/index.html">Hjem</a>
-        <a href="anmeldelser.html">Anmeldelser</a>
-        <a href="../kort/kort.html">Bollemap</a>
-        <a href="../bollebasen/bollebasen.html">Bollebasen</a>
-        <a href="../community/community.html">Community</a>
-    </div>
-
-    <p class="copyright">© 2026 Bolle med Ost</p>
-
-</footer>
-
 </body>
 </html>
+

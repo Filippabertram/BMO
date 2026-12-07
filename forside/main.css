@@ -1,0 +1,447 @@
+
+/* GENERELT */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f8f5ef;
+    color: #242424;
+}
+
+
+/* HERO / FORSIDE */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* NAVIGATION */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 35px 5%;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    width: 42%;
+}
+
+.nav-left {
+    justify-content: flex-start;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+.nav-links a.active {
+    border-bottom: 3px solid #ff6136;
+    padding-bottom: 10px;
+}
+.navigation a.active {
+    border-bottom: 4px solid #ff603f;
+    padding-bottom: 10px;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+
+/* LOGO I NAVIGATIONEN */
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo a:link,
+.logo a:visited {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    font-family: Arial, sans-serif;
+    transition: opacity 0.3s;
+}
+
+.logo a:hover {
+    opacity: 0.6;
+}
+
+
+/* BMO LOGO MIDT PÅ BILLEDET */
+
+.hero-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: 250px;
+    height: 250px;
+}
+
+.hero-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* TRE UDVALGTE BAGERIER */
+
+.best-bakeries {
+    width: 100%;
+    padding: 90px 5% 80px;
+    background-color: #f8f5ef;
+}
+h2{
+    color: #ff6136;
+}
+
+.best-bakeries-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 45px;
+}
+
+.best-bakeries-heading h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.best-bakeries-heading > p:last-child {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.bakery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.bakery-card {
+    width: 100%;
+    overflow: hidden;
+}
+
+.bakery-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.bakery-card img:hover {
+    transform: scale(1.03);
+}
+
+.bakery-info {
+    padding: 22px 5px 10px;
+}
+
+.bakery-info h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.bakery-location {
+    font-size: 15px;
+    color: #68635d;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.bakery-location span {
+    font-size: 17px;
+}
+
+
+/* INTRO */
+
+.intro {
+    padding: 100px 12%;
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.intro h2,
+.community h2 {
+    color: #ff6136;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.intro p:last-child,
+.community-text p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+
+/* BILLEDEGALLERI */
+
+.bmo-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-top: 25px;
+    padding: 0 8px 60px;
+}
+
+.gallery-item {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.03);
+}
+
+
+/* COMMUNITY */
+
+.community {
+    padding: 100px 12%;
+    background-color: #e9dfd0;
+    text-align: center;
+}
+
+.community-text {
+    max-width: 700px;
+    margin: auto;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 30px;
+    background-color: #ff6136;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #d94c27;
+}
+
+
+/* INSTAGRAM */
+
+.instagram {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.instagram h2 {
+    margin-bottom: 20px;
+}
+
+.instagram p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.instagram a {
+    color: #ff6136;
+    text-decoration: none;
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 60px 20px;
+    background-color: #242424;
+    color: white;
+    text-align: center;
+}
+
+.footer h2 {
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.copyright {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+
+    .hero {
+        height: 75vh;
+        min-height: 500px;
+    }
+
+    .header {
+        padding: 25px 3%;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .logo a {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .hero-logo {
+        width: 170px;
+        height: 170px;
+    }
+
+    /* BAGERIER PÅ MOBIL */
+
+    .best-bakeries {
+        padding: 65px 6% 55px;
+    }
+
+    .best-bakeries-heading {
+        margin-bottom: 30px;
+    }
+
+    .best-bakeries-heading h2 {
+        font-size: 28px;
+    }
+
+    .best-bakeries-heading > p:last-child {
+        font-size: 15px;
+    }
+
+    .bakery-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .bakery-card img {
+        height: 280px;
+    }
+
+    .bakery-info h3 {
+        font-size: 21px;
+    }
+
+    /* INTRO OG COMMUNITY */
+
+    .intro,
+    .community {
+        padding: 65px 8%;
+    }
+
+    .intro h2,
+    .community h2 {
+        font-size: 28px;
+    }
+
+    /* BILLEDEGALLERI PÅ MOBIL */
+
+    .bmo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding: 20px 5px 35px;
+    }
+
+    .gallery-item {
+        aspect-ratio: 1 / 1;
+    }
+
+}

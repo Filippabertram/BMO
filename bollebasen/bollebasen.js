@@ -1,13 +1,9 @@
 
-// ==========================================
-// BMO-BASEN
-// ==========================================
-
 // API-forbindelse
 const API_URL = "http://127.0.0.1:3000/api/reviews";
-// ==========================================
+
 // HJÆLPEFUNKTIONER
-// ==========================================
+
 
 function getElement(id) {
     return document.getElementById(id);
@@ -30,9 +26,7 @@ function formatNumber(value, decimals = 1) {
     });
 }
 
-// ==========================================
 // MATEMATIKKEN BAG BOLLEN
-// ==========================================
 
 function calculateScore(ratings, weights) {
 
@@ -81,10 +75,7 @@ function calculateScore(ratings, weights) {
 
 }
 
-
-// ==========================================
 // BMO- og KIT-beregnere
-// ==========================================
 
 function setupCalculator(mode, ids, weights) {
 
@@ -207,9 +198,7 @@ function setupCalculator(mode, ids, weights) {
 }
 
 
-// ==========================================
 // BMO-BEREGNER
-// ==========================================
 
 setupCalculator(
 
@@ -226,9 +215,8 @@ setupCalculator(
 );
 
 
-// ==========================================
+
 // KIT-BEREGNER
-// ==========================================
 
 setupCalculator(
 
@@ -246,9 +234,9 @@ setupCalculator(
 
 );
 
-// ==========================================
+
 // VARIABLER TIL ANMELDELSESTABELLEN
-// ==========================================
+
 
 let reviews = [];
 
@@ -257,10 +245,7 @@ let currentPage = 1;
 const pageSize = 12;
 
 
-
-// ==========================================
 // VIS ANMELDELSER
-// ==========================================
 
 function renderReviews() {
 
@@ -518,10 +503,7 @@ function renderReviews() {
 
 }
 
-
-// ==========================================
 // VIS DETALJER OM EN ANMELDELSE
-// ==========================================
 
 function showDetails(review) {
 
@@ -646,9 +628,7 @@ function showDetails(review) {
 }
 
 
-// ==========================================
 // OPRET BYFILTER
-// ==========================================
 
 function createCityFilter() {
 
@@ -701,9 +681,7 @@ function createCityFilter() {
 }
 
 
-// ==========================================
 // HENT ANMELDELSER
-// ==========================================
 
 
 async function loadReviews() {
@@ -773,10 +751,6 @@ async function loadReviews() {
 }
 
 
-
-// ==========================================
-// EVENT LISTENERS TIL ANMELDELSER
-// ==========================================
 
 // Søgning
 
@@ -904,37 +878,59 @@ fetch(API_URL)
     }
         });
     });
+
 fetch(API_URL)
-    .then(response =>response.json())
+    .then(response => response.json())
     .then(data => {
+
         const oste = {};
+
         data.forEach(ost => {
+
             if (!oste[ost.cheese_name]) {
-                oste[ost.cheese_name]=[];
-
+                oste[ost.cheese_name] = [];
             }
-                oste[ost.cheese_name].push(Number(ost.cheese));
 
-});
-        const top3 =Object.keys(oste).map(navn => ({
-            navn: navn,
-            score: oste[navn].reduce((a,b) => a+b,0)
-            / oste[navn].length
-        }))
-            .sort((a,b)=> b.score - a.score)
-            .slice(0,3);
+            oste[ost.cheese_name].push(Number(ost.cheese));
+
+        });
+
+        const top3 = Object.keys(oste)
+            .map(navn => ({
+                navn: navn,
+                score: oste[navn].reduce((a, b) => a + b, 0)
+                    / oste[navn].length
+            }))
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 3);
+
         new Chart(document.getElementById("bedsteOst"), {
+
             type: "bar",
+
+            indexAxis: "y",
+
             data: {
+
                 labels: top3.map(ost => ost.navn),
+
                 datasets: [{
                     label: "Bedømmelse",
                     data: top3.map(ost => ost.score.toFixed(2)),
                     backgroundColor: "orange"
                 }]
+
+            },
+
+            options: {
+                responsive: true,
+                indexAxis: "y"
             }
+
         });
-});
+
+    });
+
 
 // Hent anmeldelser når siden indlæses
 loadReviews();

@@ -1,197 +1,155 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Community | Bolle med Ost</title>
 
     <link rel="stylesheet" href="community.css">
-    <script src="community.js" defer></script>
+
 </head>
+
 <body>
-
-<!-- NAVIGATION -->
-<header class="header">
-    <nav class="navigation">
-
-        <a href="../forside/index.html" class="logo">
-            BOLLE <span>MED OST</span>
-        </a>
-
-        <ul class="nav-links">
-            <li><a href="../forside/index.html">Hjem</a></li>
-            <li><a href="../anmeldelser/anmeldelser.html">Anmeldelser</a></li>
-            <li><a href="../kort/kort.html">Bollemap</a></li>
-            <li><a href="../bollebasen/bollebasen.html">Bollebasen</a></li>
-            <li><a href="community.html" class="active">Community</a></li>
-        </ul>
-
-    </nav>
-</header>
-
 
 <main>
 
-    <!-- INTRODUKTION -->
+    <!-- HERO MED BAGGRUNDSBILLEDE -->
     <section class="community-hero">
 
-        <p class="eyebrow">BLIV EN DEL AF BMO-UNIVERSET</p>
+        <!-- HERO BILLEDE -->
+        <img class="community-background"
+             src="../forside/images/B97842DF-844E-4D9D-A05E-C0D99AB9F04D.jpeg"
+             alt="Community - Bolle med Ost">
 
-        <h1>Community</h1>
+        <!-- NAVIGATION -->
+        <header class="header">
 
-        <p>
-            Kender du et sted, der laver en fantastisk
-            bolle med ost? Del det med os!
-            Måske bliver det vores næste besøg.
-        </p>
+            <nav class="navigation">
+
+                <ul class="nav-links nav-left">
+                    <li><a href="../forside/index.html">Hjem</a></li>
+                    <li><a href="../anmeldelser/anmeldelser.html">Anmeldelser</a></li>
+                    <li><a href="../kort/kort.html">Bollemap</a></li>
+                </ul>
+
+                <div class="logo">
+                    <a href="../forside/index.html">BOLLE MED OST</a>
+                </div>
+
+                <ul class="nav-links nav-right">
+                    <li><a href="../bollebasen/bollebasen.html">Bollebasen</a></li>
+                    <li><a href="community.html" class="active">Community</a></li>
+                </ul>
+
+            </nav>
+
+        </header>
+
+
+        <!-- TEKST OVEN PÅ BILLEDET -->
+        <div class="hero-content">
+
+            <p class="eyebrow">BLIV EN DEL AF BMO-UNIVERSET</p>
+
+            <h1>Community</h1>
+
+            <p>
+                Kender du et bageri eller en café, der laver
+                en helt særlig bolle med ost? Tip os om det,
+                så vi kan tage ud og anmelde stedet.
+            </p>
+
+            <a href="#suggestion" class="button">
+                Foreslå et sted →
+            </a>
+
+        </div>
 
     </section>
 
 
     <!-- FORESLÅ ET STED -->
-    <section class="suggest-place">
+    <section class="suggestion" id="suggestion">
 
-        <div class="suggest-text">
+        <div class="suggestion-content">
 
-            <p class="eyebrow">DIT FORSLAG TÆLLER</p>
+            <p class="eyebrow">FORESLÅ ET STED</p>
 
-            <h2>Hvor skal vi besøge næste gang?</h2>
+            <h2>Hvor skal vi spise BMO næste gang?</h2>
 
-            <p>
-                Hjælp os med at finde nye steder.
-                Vi vil gerne høre dine anbefalinger,
-                uanset om det er en lille lokal bager
-                eller en populær café.
+            <p class="suggestion-description">
+                Del dit bedste tip med os. Det kan være en
+                lokal bager, en hyggelig café eller et sted,
+                du bare synes, vi skal prøve.
             </p>
 
-        </div>
 
+            <!-- FORMULAR -->
+            <form class="suggestion-form">
 
-        <form id="suggestion-form">
+                <div class="form-row">
 
-            <div class="form-group">
+                    <input type="text"
+                           placeholder="Navn på bageri eller café"
+                           required>
 
-                <label for="bakery-name">
-                    Navn på bageri eller café
-                </label>
+                    <select required>
+                        <option value="" disabled selected>Vælg by</option>
+                        <option>København</option>
+                        <option>Aarhus</option>
+                        <option>Aalborg</option>
+                        <option>Odense</option>
+                        <option>Anden by</option>
+                    </select>
 
-                <input
-                        type="text"
-                        id="bakery-name"
-                        name="bakery-name"
-                        placeholder="Fx Juno the Bakery"
-                        required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="city">
-                    Hvilken by ligger stedet i?
-                </label>
-
-                <select id="city" name="city" required>
-
-                    <option value="">Vælg en by</option>
-                    <option value="København">København</option>
-                    <option value="Aarhus">Aarhus</option>
-                    <option value="Odense">Odense</option>
-                    <option value="Aalborg">Aalborg</option>
-                    <option value="Esbjerg">Esbjerg</option>
-                    <option value="Andet">Andet</option>
-
-                </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="address">
-                    Adresse (hvis du kender den)
-                </label>
-
-                <input
-                        type="text"
-                        id="address"
-                        name="address"
-                        placeholder="Adresse og husnummer"
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="reason">
-                    Hvorfor skal vi besøge stedet?
-                </label>
+                </div>
 
                 <textarea
-                        id="reason"
-                        name="reason"
-                        rows="5"
-                        placeholder="Fortæl os, hvorfor stedet er værd at besøge..."
-                        required
-                ></textarea>
+                        placeholder="Fortæl os, hvorfor vi skal besøge stedet ..."
+                        required>
+                </textarea>
 
-            </div>
+                <button type="submit" class="button">
+                    Send dit forslag →
+                </button>
 
-
-            <div class="form-group">
-
-                <label for="instagram">
-                    Din Instagram (valgfrit)
-                </label>
-
-                <input
-                        type="text"
-                        id="instagram"
-                        name="instagram"
-                        placeholder="@ditbrugernavn"
-                >
-
-            </div>
-
-
-            <button type="submit" class="button">
-                Send dit forslag
-            </button>
-
-        </form>
-
-    </section>
-
-
-    <!-- FORSLAG FRA BESØGENDE -->
-    <section class="community-suggestions">
-
-        <p class="eyebrow">FRA VORES BESØGENDE</p>
-
-        <h2>Steder I har foreslået</h2>
-
-        <p>
-            Se hvilke bagerier og caféer andre brugere
-            synes, vi skal besøge.
-        </p>
-
-        <div id="suggestion-list">
-
-            <
+            </form>
 
         </div>
 
     </section>
 
+
+    <!-- SÅDAN FUNGERER DET -->
+    <section class="how-it-works">
+
+        <div class="step">
+            <span class="step-number">01</span>
+            <h3>Du tipper os</h3>
+            <p>Foreslå et sted, vi skal besøge.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">02</span>
+            <h3>Vi besøger stedet</h3>
+            <p>Vi smager og anmelder deres bolle med ost.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">03</span>
+            <h3>Du følger med</h3>
+            <p>Se vores anmeldelser og opdag nye favoritter.</p>
+        </div>
+
+    </section>
 
 </main>
 
 
-<!-- FOOOTER -->
+<!-- FOOTER -->
 <footer class="footer">
 
     <h2>BOLLE MED OST</h2>

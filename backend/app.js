@@ -7,7 +7,7 @@ require("dotenv").config({
     path: __dirname + "/.env"
 });
 
-// OOpret Express-server
+// opret Express-server
 const app = express();
 const port = 3000;
 
@@ -15,12 +15,15 @@ app.use(cors());
 app.use(express.json());
 
 // Forbind til MySQL
+
 const connection = mysql.createConnection({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    allowPublicKeyRetrieval: true
 });
+
 
 // Test databaseforbindelsen
 connection.connect(function (error) {

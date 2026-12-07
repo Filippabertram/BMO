@@ -1,0 +1,406 @@
+
+/* GENERELT */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f5ef;
+    color: #242424;
+}
+
+
+/* HERO */
+
+.community-hero {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    min-height: 600px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* BAGGRUNDSBILLEDE */
+
+.community-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+
+/* MØRK OVERLAY SÅ TEKSTEN KAN SES */
+
+.community-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+            90deg,
+            rgba(0,0,0,0.55) 0%,
+            rgba(0,0,0,0.20) 55%,
+            rgba(0,0,0,0.05) 100%
+    );
+
+    z-index: 1;
+}
+
+
+/* NAVIGATION */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 35px 5%;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    width: 42%;
+}
+
+.nav-left {
+    justify-content: flex-start;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+
+/* LOGO */
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.active {
+    border-bottom: 3px solid #ff6136;
+    padding-bottom: 8px;
+}
+
+
+/* HERO TEKST */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+    padding: 0 6%;
+
+    color: white;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-size: 72px;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+
+/* KNAPPER */
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 17px 35px;
+
+    background-color: #ff6136;
+    color: white;
+
+    border: none;
+    border-radius: 0;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #d94c27;
+}
+
+
+/* FORSLAG */
+
+.suggestion {
+    padding: 90px 8% 80px;
+    text-align: center;
+}
+
+.suggestion-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+.suggestion h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.suggestion-description {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+
+/* FORMULAR */
+
+.suggestion-form {
+    background-color: #eee2d3;
+    padding: 40px;
+    border-radius: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.suggestion-form input,
+.suggestion-form select,
+.suggestion-form textarea {
+    width: 100%;
+    padding: 17px 20px;
+
+    border: 1px solid #e8ded3;
+    border-radius: 0;
+
+    background-color: #fffdf9;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #242424;
+
+    outline: none;
+}
+
+.suggestion-form input:focus,
+.suggestion-form select:focus,
+.suggestion-form textarea:focus {
+    border-color: #ff6136;
+}
+
+.suggestion-form textarea {
+    min-height: 140px;
+    resize: vertical;
+    margin-bottom: 10px;
+}
+
+.suggestion-form textarea::placeholder,
+.suggestion-form input::placeholder {
+    color: #777;
+}
+
+
+/* SÅDAN FUNGERER DET */
+
+.how-it-works {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+
+    max-width: 1100px;
+    margin: 0 auto 90px;
+    padding: 50px 5%;
+
+    border-top: 1px solid #d9cdbf;
+}
+
+.step {
+    text-align: center;
+}
+
+.step-number {
+    display: block;
+    font-size: 45px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ff6136;
+}
+
+.step h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 60px 20px;
+    background-color: #242424;
+    color: white;
+    text-align: center;
+}
+
+.footer h2 {
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.copyright {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+
+    .community-hero {
+        height: 75vh;
+        min-height: 500px;
+    }
+
+    .header {
+        padding: 25px 3%;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .logo a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-content {
+        padding: 0 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .hero-content > p:not(.eyebrow) {
+        font-size: 16px;
+    }
+
+    .suggestion {
+        padding: 60px 6%;
+    }
+
+    .suggestion h2 {
+        font-size: 28px;
+    }
+
+    .suggestion-form {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .how-it-works {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+
+}
