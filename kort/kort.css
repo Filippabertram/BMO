@@ -1,130 +1,178 @@
 
-/* GENEREL STYLING */
+/* Generelt */
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #faf6ef;
-    color: #38291e;
+    background-color: #f8f5ef;
+    color: #242424;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
 }
 
 
-/* NAVIGATION */
+/* Navigation */
 
 .header {
-    background-color: #fff;
-    border-bottom: 1px solid #e5ddd2;
+    position: relative;
+    width: 100%;
+    z-index: 10;
+    padding: 35px 5%;
 }
 
 .navigation {
-    max-width: 1400px;
-    margin: auto;
-    padding: 25px 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #38291e;
-}
-
-.logo span {
-    color: #a87542;
+    position: relative;
+    width: 100%;
 }
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 30px;
     list-style: none;
-    padding: 0;
-    margin: 0;
-    flex-wrap: wrap;
+    width: 42%;
+}
+
+.nav-left {
+    justify-content: flex-start;
+}
+
+.nav-right {
+    justify-content: flex-end;
 }
 
 .nav-links a {
+    color: black;
     text-decoration: none;
-    color: #38291e;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.navigation a.active {
+    border-bottom: 4px solid #ff603f;
+    padding-bottom: 10px;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+
+/* Logo */
+
+.logo {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.logo a {
+    color: #242424;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 18px;
     font-weight: bold;
+    letter-spacing: 4px;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-    color: #a87542;
+.logo a:hover {
+    opacity: 0.6;
 }
 
 
-/* INTRODUKTION */
+/* Introduktion */
 
 .map-hero {
     text-align: center;
-    padding: 70px 20px 40px;
+    padding: 0 20px 65px;
+    max-width: 900px;
+    margin: auto;
 }
 
 .eyebrow {
-    color: #a87542;
-    font-weight: bold;
+    font-size: 12px;
     letter-spacing: 3px;
-    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
 .map-hero h1 {
-    font-size: 60px;
-    margin: 15px 0;
+    font-size: 42px;
+    margin-bottom: 20px;
 }
 
-.map-hero p {
-    max-width: 650px;
-    margin: 15px auto;
-    line-height: 1.7;
+.map-hero > p:last-child {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+h2 {
+    color: #ff6136;
 }
 
 
-/* GOOGLE MAPS */
+/* Kort */
 
 .map-section {
-    display: block;
     width: 90%;
-    max-width: 1400px;
-    margin: 40px auto;
-    padding: 0;
+    max-width: 1500px;
+    margin: 0 auto 80px;
 }
 
 .map-container {
     width: 100%;
-    margin: 0 auto;
-    padding: 25px;
-    background-color: white;
-    border-radius: 20px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.map-container h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
 }
 
 #map {
     width: 100%;
     height: 650px;
-    border-radius: 15px;
+    border-radius: 8px;
 }
 
 
-/* SØGEFELT INDE I KORTET */
+/* Søgefelt */
 
 .map-search {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     background-color: white;
-    padding: 8px;
+    padding: 10px;
     margin: 15px;
     gap: 8px;
-    border-radius: 10px;
+    border-radius: 6px;
     max-width: calc(100% - 85px);
     box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 #map-search {
@@ -132,94 +180,176 @@ body {
     min-width: 0;
     padding: 12px;
     border: 1px solid #ddd;
-    border-radius: 6px;
+    border-radius: 3px;
     font-size: 14px;
+    font-family: Arial, sans-serif;
     outline: none;
 }
 
 #map-search:focus {
-    border-color: #8B5E34;
+    border-color: #ff6136;
 }
 
 #search-map {
-    background-color: #8B5E34;
+    background-color: #ff6136;
     color: white;
     padding: 12px 20px;
     border: none;
-    border-radius: 6px;
+    border-radius: 3px;
     cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 #search-map:hover {
-    background-color: #694323;
+    background-color: #d94c27;
 }
 
 
-/* POPUP PÅ KORTET */
+/* Søgeresultater */
+
+#search-results {
+    max-height: 320px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d4c5b5 transparent;
+}
+
+#search-results:empty {
+    display: none;
+}
+
+.search-count {
+    font-size: 11px;
+    color: #68635d;
+    padding: 8px 12px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 1px solid #eee;
+    background-color: white;
+    text-align: left;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.2s;
+}
+
+.search-result:hover {
+    background-color: #f8f5ef;
+}
+
+.search-result img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.search-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-info h3 {
+    color: #242424;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.search-result-info p {
+    color: #68635d;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 4px;
+}
+
+.search-rating {
+    color: #ff6136;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.no-results {
+    padding: 15px;
+    font-size: 14px;
+    color: #68635d;
+    text-align: center;
+}
+
+
+/* Popup på kortet */
 
 .map-popup {
     padding: 10px;
     max-width: 300px;
-    color: #38291e;
+    color: #242424;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .map-popup h3 {
+    color: #ff6136;
     font-size: 22px;
-    margin: 0 0 12px;
+    margin-bottom: 15px;
 }
 
 .map-popup p {
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.8;
     white-space: pre-line;
     max-height: 200px;
     overflow-y: auto;
 }
 
 
-/* GOOGLE MAPS KNAP */
+/* Knap til Google Maps */
 
 .google-maps-button {
     display: inline-block;
-    background-color: #8B5E34;
+    background-color: #ff6136;
     color: white;
     padding: 12px 18px;
-    border-radius: 8px;
+    border-radius: 3px;
     text-decoration: none;
-    font-weight: bold;
-    margin-top: 15px;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background-color 0.3s;
 }
 
 .google-maps-button:hover {
-    background-color: #694323;
+    background-color: #d94c27;
 }
 
 
-/* BESØGTE STEDER */
-
-.map-places {
-    max-width: 1400px;
-    margin: 40px auto;
-    padding: 0 40px;
-}
-
-
-/* FOOTER */
+/* Footer */
 
 .footer {
-    background-color: #38291e;
+    padding: 60px 20px;
+    background-color: #242424;
     color: white;
     text-align: center;
-    padding: 45px 20px;
-    margin-top: 60px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.footer h2 {
+    margin-bottom: 15px;
 }
 
 .footer-links {
     display: flex;
     justify-content: center;
-    gap: 25px;
     flex-wrap: wrap;
-    margin: 25px 0;
+    gap: 25px;
+    margin: 30px 0;
 }
 
 .footer-links a {
@@ -227,36 +357,73 @@ body {
     text-decoration: none;
 }
 
+.footer-links a:hover {
+    color: #ff6136;
+}
+
 .copyright {
-    color: #d3c4b5;
-    font-size: 13px;
+    font-size: 12px;
+    opacity: 0.6;
 }
 
 
-/* MOBILVISNING */
+/* Mobil */
 
 @media (max-width: 768px) {
 
+    .header {
+        padding: 25px 3%;
+    }
+
     .navigation {
-        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 20px;
     }
 
+    .logo {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: -1;
+    }
+
     .nav-links {
+        width: auto;
+        gap: 12px;
         justify-content: center;
-        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        color: #242424;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .logo a {
+        font-size: 14px;
+    }
+
+    .map-hero {
+        padding: 0 6% 35px;
     }
 
     .map-hero h1 {
-        font-size: 40px;
+        font-size: 32px;
+    }
+
+    .map-hero p:last-child {
+        font-size: 15px;
+    }
+
+    .map-container h2 {
+        font-size: 24px;
     }
 
     .map-section {
-        padding: 15px;
-    }
-
-    .map-container {
-        padding: 12px;
+        width: 94%;
+        margin-bottom: 55px;
     }
 
     #map {
@@ -264,10 +431,14 @@ body {
     }
 
     #map-search {
-        width: 180px;
+        width: 170px;
     }
 
     #search-map {
         padding: 12px;
+    }
+
+    .footer-links {
+        gap: 15px;
     }
 }
