@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="da">
 <head>
@@ -9,6 +8,12 @@
 
     <link rel="stylesheet" href="kort.css">
     <script src="kort.js" defer></script>
+
+    <!-- Google Maps API -->
+    <script defer
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCgbfjAKGRP0y92WU8z7Tn4vnnHC8d0dl4&loading=async&callback=initMap">
+    </script>
+
 </head>
 <body>
 
@@ -32,6 +37,7 @@
 </header>
 
 
+
 <main>
 
     <!-- INTRODUKTION -->
@@ -50,58 +56,32 @@
     </section>
 
 
-    <!-- SØGNING -->
-    <section class="map-search">
-
-        <label for="map-search">
-            Søg efter bageri eller by
-        </label>
-
-        <input
-                type="search"
-                id="map-search"
-                placeholder="Fx Juno eller København"
-        >
-
-        <button type="button" id="search-map">
-            Søg
-        </button>
-
-    </section>
-
-
-    <!-- KORT OG INFORMATION -->
+    <!-- INTERAKTIVT KORT -->
     <section class="map-section">
 
         <div class="map-container">
 
             <h2>Find bagerier på kortet</h2>
 
-            <!-- Her skal det interaktive kort vises -->
-            <div id="map" class="map">
+            <!-- SØGEFELT INDE I KORTET -->
+            <div class="map-search" id="search-container">
 
-                <p>Kortet indlæses her</p>
+                <input
+                        type="search"
+                        id="map-search"
+                        placeholder="Søg efter bageri eller by"
+                >
+
+                <button type="button" id="search-map">
+                    Søg
+                </button>
 
             </div>
+
+            <!-- GOOGLE MAPS -->
+            <div id="map" class="map"></div>
 
         </div>
-
-
-        <!-- INFORMATION OM VALGT BAGERI -->
-        <aside class="map-information">
-
-            <h2>Om stedet</h2>
-
-            <div id="place-information">
-
-                <p>
-                    Klik på en markør på kortet for at se
-                    information om bageriet.
-                </p>
-
-            </div>
-
-        </aside>
 
     </section>
 
@@ -111,15 +91,12 @@
 
         <h2>Vores besøgte steder</h2>
 
-        <div id="place-list">
-
-
-
-        </div>
+        <div id="place-list"></div>
 
     </section>
 
 </main>
+
 
 
 <!-- FOO0TER -->

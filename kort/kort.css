@@ -1,0 +1,273 @@
+
+/* GENEREL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #faf6ef;
+    color: #38291e;
+}
+
+
+/* NAVIGATION */
+
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #e5ddd2;
+}
+
+.navigation {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #38291e;
+}
+
+.logo span {
+    color: #a87542;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #38291e;
+    font-weight: bold;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #a87542;
+}
+
+
+/* INTRODUKTION */
+
+.map-hero {
+    text-align: center;
+    padding: 70px 20px 40px;
+}
+
+.eyebrow {
+    color: #a87542;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.map-hero h1 {
+    font-size: 60px;
+    margin: 15px 0;
+}
+
+.map-hero p {
+    max-width: 650px;
+    margin: 15px auto;
+    line-height: 1.7;
+}
+
+
+/* GOOGLE MAPS */
+
+.map-section {
+    display: block;
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0;
+}
+
+.map-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+#map {
+    width: 100%;
+    height: 650px;
+    border-radius: 15px;
+}
+
+
+/* SØGEFELT INDE I KORTET */
+
+.map-search {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    padding: 8px;
+    margin: 15px;
+    gap: 8px;
+    border-radius: 10px;
+    max-width: calc(100% - 85px);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+#map-search {
+    width: 280px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+#map-search:focus {
+    border-color: #8B5E34;
+}
+
+#search-map {
+    background-color: #8B5E34;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#search-map:hover {
+    background-color: #694323;
+}
+
+
+/* POPUP PÅ KORTET */
+
+.map-popup {
+    padding: 10px;
+    max-width: 300px;
+    color: #38291e;
+}
+
+.map-popup h3 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.map-popup p {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+
+/* GOOGLE MAPS KNAP */
+
+.google-maps-button {
+    display: inline-block;
+    background-color: #8B5E34;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.google-maps-button:hover {
+    background-color: #694323;
+}
+
+
+/* BESØGTE STEDER */
+
+.map-places {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background-color: #38291e;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 60px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.copyright {
+    color: #d3c4b5;
+    font-size: 13px;
+}
+
+
+/* MOBILVISNING */
+
+@media (max-width: 768px) {
+
+    .navigation {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .map-hero h1 {
+        font-size: 40px;
+    }
+
+    .map-section {
+        padding: 15px;
+    }
+
+    .map-container {
+        padding: 12px;
+    }
+
+    #map {
+        height: 500px;
+    }
+
+    #map-search {
+        width: 180px;
+    }
+
+    #search-map {
+        padding: 12px;
+    }
+}
