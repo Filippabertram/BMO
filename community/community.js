@@ -36,14 +36,6 @@ connection.connect((err) => {
     };
 
 
-
-
-
-
-
-
-
-
     app.listen(3000, () => {
         console.log("Server kører på port 3000");
     });
