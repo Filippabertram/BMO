@@ -5,19 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BMO-Basen</title>
+    <title>BMO-Basen | Bolle med Ost</title>
 
     <link rel="stylesheet" href="bollebasen.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="bollebasen.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-<!-- FÆLLES NAVIGATION -->
-
+<!-- Navigation -->
 <header class="header">
     <nav class="navigation">
-
         <ul class="nav-links nav-left">
             <li><a href="../forside/index.html">Hjem</a></li>
             <li><a href="../anmeldelser/anmeldelser.html">Anmeldelser</a></li>
@@ -32,32 +30,23 @@
             <li><a href="bollebasen.html" class="active">Bollebasen</a></li>
             <li><a href="../community/community.html">Community</a></li>
         </ul>
-
     </nav>
 </header>
 
 <main class="bmo-page">
 
-    <!-- HERO MED BAGGRUNDSBILLEDE -->
-
+    <!-- Introduktion -->
     <section class="hero">
-
-        <img
-                class="hero-background"
-                src="../forside/images/Skærmbillede 2026-12-07 kl. 10.54.06.png"
-                alt="En lækker bolle med ost"
-        >
-
-        <!-- INTRODUKTION -->
+        <img class="hero-background"
+             src="../forside/images/Skærmbillede 2026-12-07 kl. 10.54.06.png"
+             alt="En lækker bolle med ost">
 
         <header class="intro">
-
             <p class="subtitle">Anmeldelser i tal</p>
 
             <h1>BMO-Basen</h1>
 
             <div class="intro-text">
-
                 <p>
                     Vil du se, hvilken bager der har den højeste
                     BMO-score? Så gå på opdagelse i BMO-Basen!
@@ -70,28 +59,21 @@
                         BMO-score er en formel, der vurderer
                         kvaliteten af bolle, smør og ost.
                     </li>
-
                     <li>
                         KIT-score er en udvidelse, der også tager
                         kaffen og det søde med i betragtning.
                     </li>
-
                     <li>
                         Beregn din egen score, og udforsk
                         matematikken bag anmeldelserne.
                     </li>
                 </ul>
-
             </div>
-
         </header>
-
     </section>
 
-    <!-- BMO- OG KIT-BEREGNERE -->
-
+    <!-- Beregnere -->
     <section id="beregnere" class="panel">
-
         <h2>Beregn din egen score</h2>
 
         <p>
@@ -101,12 +83,9 @@
 
         <div class="calculator-grid">
 
-            <!-- BMO-BEREGNER -->
-
+            <!-- BMO -->
             <article class="calculator" id="bmo-calculator">
-
                 <h3>BMO-beregner</h3>
-
                 <p class="muted">Bolle, ost og smør</p>
 
                 <div class="rating-group">
@@ -132,7 +111,6 @@
 
                 <div class="score-result">
                     <span>Din BMO-score</span>
-
                     <strong>
                         <span id="bmo-score">0.0</span>
                         <small>/ 6</small>
@@ -140,11 +118,9 @@
                 </div>
 
                 <details open>
-
                     <summary>Se mellemregninger</summary>
 
                     <dl class="calculation-details">
-
                         <dt>Vægtet gennemsnit</dt>
                         <dd id="bmo-average"></dd>
 
@@ -159,26 +135,20 @@
 
                         <dt>Strafpoint</dt>
                         <dd id="bmo-penalty"></dd>
-
                     </dl>
 
                     <p class="formula" id="bmo-formula"></p>
                     <p class="formula" id="bmo-formula-result"></p>
-
                 </details>
 
                 <button type="button" class="secondary" id="bmo-reset">
                     Nulstil
                 </button>
-
             </article>
 
-            <!-- KIT-BEREGNER -->
-
+            <!-- KIT -->
             <article class="calculator" id="kit-calculator">
-
                 <h3>KIT-beregner</h3>
-
                 <p class="muted">Bolle, ost, smør, kaffe og sødt</p>
 
                 <div class="rating-group">
@@ -218,7 +188,6 @@
 
                 <div class="score-result">
                     <span>Din KIT-score</span>
-
                     <strong>
                         <span id="kit-score">0.0</span>
                         <small>/ 6</small>
@@ -226,11 +195,9 @@
                 </div>
 
                 <details open>
-
                     <summary>Se mellemregninger</summary>
 
                     <dl class="calculation-details">
-
                         <dt>Vægtet gennemsnit</dt>
                         <dd id="kit-average"></dd>
 
@@ -245,28 +212,21 @@
 
                         <dt>Strafpoint</dt>
                         <dd id="kit-penalty"></dd>
-
                     </dl>
 
                     <p class="formula" id="kit-formula"></p>
                     <p class="formula" id="kit-formula-result"></p>
-
                 </details>
 
                 <button type="button" class="secondary" id="kit-reset">
                     Nulstil
                 </button>
-
             </article>
-
         </div>
-
     </section>
 
-    <!-- ANMELDELSESOVERSIGT -->
-
+    <!-- Anmeldelser -->
     <section id="anmeldelser" class="panel">
-
         <h2>Find din favorit</h2>
 
         <p>
@@ -275,18 +235,14 @@
         </p>
 
         <div class="filters">
-
             <label>
                 Søg efter bageri
-
-                <input type="search"
-                       id="review-search"
+                <input type="search" id="review-search"
                        placeholder="Fx Juno">
             </label>
 
             <label>
                 By eller bydel
-
                 <select id="city-filter">
                     <option value="">Alle områder</option>
                 </select>
@@ -294,9 +250,7 @@
 
             <label>
                 Sortér efter
-
                 <select id="sort-filter">
-
                     <option value="bmo_score">Højeste BMO-score</option>
                     <option value="kit_score">Højeste KIT-score</option>
                     <option value="bread">Bedste bolle</option>
@@ -306,11 +260,8 @@
                     <option value="sweet">Bedste sødt</option>
                     <option value="location_name">Navn A-Å</option>
                     <option value="visit_date">Nyeste besøg</option>
-
                 </select>
-
             </label>
-
         </div>
 
         <label class="history-toggle">
@@ -321,13 +272,9 @@
         <p id="data-source" class="muted"></p>
         <p id="review-count" aria-live="polite"></p>
 
-        <div class="table-scroll"
-             tabindex="0"
-             role="region"
-             aria-label="Anmeldelsestabel">
-
+        <div class="table-scroll" tabindex="0"
+             role="region" aria-label="Anmeldelsestabel">
             <table>
-
                 <thead>
                 <tr>
                     <th>Bageri</th>
@@ -344,13 +291,10 @@
                 </thead>
 
                 <tbody id="review-rows"></tbody>
-
             </table>
-
         </div>
 
         <div class="pagination">
-
             <button id="previous-page" class="secondary">
                 Forrige
             </button>
@@ -360,7 +304,6 @@
             <button id="next-page" class="secondary">
                 Næste
             </button>
-
         </div>
 
         <p class="muted small">
@@ -368,24 +311,20 @@
             enkelte karakterer på 0 og 7.
             Manglende oplysninger vises som –.
         </p>
-
     </section>
 
-    <!-- TOP 3 DIAGRAMMER -->
-
+    <!-- Top 3 diagrammer -->
     <section class="panel">
-
         <h2>BMO Top 3</h2>
 
         <div class="diagrammer">
-
             <div class="diagram">
-                <h3>Top 3 Bedste caféer</h3>
+                <h3>Top 3 bedste caféer</h3>
                 <canvas id="bedsteCafe"></canvas>
             </div>
 
             <div class="diagram">
-                <h3>Top 3 billigeste caféer</h3>
+                <h3>Top 3 billigste caféer</h3>
                 <canvas id="billigsteCafe"></canvas>
             </div>
 
@@ -393,15 +332,12 @@
                 <h3>Top 3 bedste oste</h3>
                 <canvas id="bedsteOst"></canvas>
             </div>
-
         </div>
-
     </section>
 
-    <!-- DET NØRDEDE HJØRNE -->
 
+    <!-- Matematikken bag bollen -->
     <section id="noerdede-hjoerne" class="panel">
-
         <h2>Matematikken bag bollen</h2>
 
         <p>
@@ -411,126 +347,101 @@
 
         <div class="calculator-grid">
 
-            <!-- BMO-FORMEL -->
-
+            <!-- BMO-formel -->
             <article class="calculator">
-
                 <h3>BMO-formlen</h3>
 
                 <div class="formula fraction-formula">
-
                     BMO =
-
                     <span class="fraction">
-                        <span>3B + 2O + S</span>
-                        <span>6</span>
-                    </span>
-
+                    <span>3B + 2O + S</span>
+                    <span>6</span>
+                </span>
                     −
-
                     <span class="fraction">
-                        <span>max − min</span>
-                        <span>12</span>
-                    </span>
-
+                    <span>max − min</span>
+                    <span>12</span>
+                </span>
                 </div>
 
                 <h4>Hvordan vægtes karaktererne?</h4>
 
                 <div class="weight-item">
                     Bolle – 50 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill bread-weight" style="width: 50%"></div>
+                        <div class="weight-fill" style="width: 50%"></div>
                     </div>
                 </div>
 
                 <div class="weight-item">
                     Ost – 33,3 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill cheese-weight" style="width: 33.3333%"></div>
+                        <div class="weight-fill" style="width: 33.3333%"></div>
                     </div>
                 </div>
 
                 <div class="weight-item">
                     Smør – 16,7 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill butter-weight" style="width: 16.6667%"></div>
+                        <div class="weight-fill" style="width: 16.6667%"></div>
                     </div>
                 </div>
-
             </article>
 
-            <!-- KIT-FORMEL -->
-
+            <!-- KIT-formel -->
             <article class="calculator">
-
                 <h3>KIT-formlen</h3>
 
                 <div class="formula fraction-formula">
-
                     KIT =
-
                     <span class="fraction">
-                        <span>3B + 2O + S + K + 2D</span>
-                        <span>9</span>
-                    </span>
-
+                    <span>3B + 2O + S + K + 2D</span>
+                    <span>9</span>
+                </span>
                     −
-
                     <span class="fraction">
-                        <span>max − min</span>
-                        <span>18</span>
-                    </span>
-
+                    <span>max − min</span>
+                    <span>18</span>
+                </span>
                 </div>
 
                 <h4>Hvordan vægtes karaktererne?</h4>
 
                 <div class="weight-item">
                     Bolle – 33,3 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill bread-weight" style="width: 33.3333%"></div>
+                        <div class="weight-fill" style="width: 33.3333%"></div>
                     </div>
                 </div>
 
                 <div class="weight-item">
                     Ost – 22,2 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill cheese-weight" style="width: 22.2222%"></div>
+                        <div class="weight-fill" style="width: 22.2222%"></div>
                     </div>
                 </div>
 
                 <div class="weight-item">
                     Smør – 11,1 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill butter-weight" style="width: 11.1111%"></div>
+                        <div class="weight-fill" style="width: 11.1111%"></div>
                     </div>
                 </div>
 
                 <div class="weight-item">
                     Kaffe – 11,1 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill coffee-weight" style="width: 11.1111%"></div>
+                        <div class="weight-fill" style="width: 11.1111%"></div>
                     </div>
                 </div>
 
                 <div class="weight-item">
                     Sødt – 22,2 %
-
                     <div class="weight-bar">
-                        <div class="weight-fill sweet-weight" style="width: 22.2222%"></div>
+                        <div class="weight-fill" style="width: 22.2222%"></div>
                     </div>
                 </div>
-
             </article>
-
         </div>
 
         <p class="muted">
@@ -538,29 +449,33 @@
             K = kaffe og D = sødt.
 
             Max og min er den højeste og laveste karakter.
-
             Vægtfordelingen gælder før strafpoint.
             Procenterne er afrundede.
         </p>
-
     </section>
-
-    <footer>
-        BMO-Basen · Bolle med Ost
-    </footer>
 
 </main>
 
-<!-- DETALJER OM DEN ENKELTE ANMELDELSE -->
+<!-- Footer -->
+<footer class="footer">
+    <h2>BOLLE MED OST</h2>
+    <p>En hyldest til Danmarks brødkultur.</p>
 
+    <div class="footer-links">
+        <a href="../forside/index.html">Hjem</a>
+        <a href="../anmeldelser/anmeldelser.html">Anmeldelser</a>
+        <a href="../kort/kort.html">Bollemap</a>
+        <a href="bollebasen.html">Bollebasen</a>
+        <a href="../community/community.html">Community</a>
+    </div>
+
+    <p class="copyright">© 2026 Bolle med Ost</p>
+</footer>
+
+<!-- Detaljevindue -->
 <dialog id="review-dialog" aria-labelledby="detail-title">
-
     <form method="dialog">
-
-        <button class="secondary close-dialog">
-            Luk ×
-        </button>
-
+        <button class="secondary close-dialog">Luk ×</button>
     </form>
 
     <h2 id="detail-title"></h2>
@@ -573,10 +488,7 @@
        hidden>
         Se original anmeldelse på Instagram
     </a>
-
 </dialog>
-
-<canvas id="myChart"></canvas>
 
 </body>
 </html>
