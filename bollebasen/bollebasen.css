@@ -1,4 +1,6 @@
 
+/*FARVER OG GRUNDINDSTILLINGER */
+
 :root {
     --cream: #F7F1E5;
     --paper: #FFFDF9;
@@ -13,6 +15,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     background-color: #FFFFFF;
@@ -21,13 +27,13 @@ body {
     line-height: 1.55;
 }
 
-.bmo-page {
-    max-width: 1200px;
-    margin: auto;
-    padding: 24px 40px;
-}
+/* GENEREL TEKST */
 
-/* OVERSKRIFTER OG TEKST */
+.bmo-page {
+    max-width: 100%;
+    margin: auto;
+    padding: 0;
+}
 
 h1, h2, h3, h4 {
     line-height: 1.2;
@@ -63,33 +69,219 @@ a {
 .small {
     font-size: 14px;
 }
-/* INTRODUKTION */
 
-.intro {
-    padding: 42px 0 30px;
-    max-width: 780px;
+
+/* NAVIGATION */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 35px 5%;
 }
 
-.intro > p:not(.eyebrow) {
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    width: 42%;
+}
+
+.nav-left {
+    justify-content: flex-start;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-links a {
+    display: inline-block;
+    color: #30251E;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    padding-bottom: 10px;
+    border-bottom: 3px solid transparent;
+    transition: opacity 0.3s;
+}
+
+.nav-links a.active {
+    border-bottom-color: #ff6136;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* LOGO I NAVIGATIONEN */
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo a:link,
+.logo a:visited {
+    color: #30251E;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    font-family: Arial, sans-serif;
+    transition: opacity 0.3s;
+}
+
+.logo a:hover {
+    opacity: 0.6;
+}
+
+/* NAVIGATION PÅ BAGGRUNDSBILLEDER */
+
+.hero .header .nav-links a,
+.hero .header .logo a,
+.community-hero .header .nav-links a,
+.community-hero .header .logo a {
+    color: white;
+}
+
+/* BMO LOGO MIDT PÅ FORSIDENS BILLEDE */
+
+.hero-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: 250px;
+    height: 250px;
+}
+
+.hero-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+
+/* HERO OG BAGGRUNDSBILLEDE */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Mørkt overlay */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.30);
+    z-index: 1;
+}
+
+/* INTRODUKTION PÅ BILLEDET */
+
+.hero .intro {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 155px 24px 65px;
+    background: transparent;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.hero .intro .subtitle,
+.hero .intro h1 {
+    color: #FFFFFF;
+}
+
+.hero .intro h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: normal;
+    letter-spacing: 0;
+    margin-bottom: 30px;
+}
+
+.hero .intro-text {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
     font-size: 18px;
+    line-height: 1.8;
 }
 
-html {
-    scroll-behavior: smooth;
+.hero .intro-text ul {
+    display: inline-block;
+    text-align: left;
+    padding-left: 32px;
+}
+
+.hero .intro-text p {
+    margin-bottom: 20px;
 }
 
 /* SIDENS SEKTIONER */
 
 .panel {
-    background-color: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    margin-bottom: 24px;
+    max-width: 1200px;
+    margin: 50px auto;
     padding: 30px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 0;
 }
 
+.panel > h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    color: var(--orange);
+}
 
-/* BEREGNERNE */
+.panel > p {
+    text-align: center;
+}
+
+/* BEREGNERE */
 
 .calculator-grid {
     display: grid;
@@ -105,6 +297,32 @@ html {
     border-radius: 15px;
     padding: 24px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#noerdede-hjoerne .calculator {
+    background-color: #FFFFFF;
+}
+
+#bmo-calculator,
+#kit-calculator {
+    display: flex;
+    flex-direction: column;
+}
+
+#bmo-reset,
+#kit-reset {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* Ens højde på beregnerne */
+
+@media (min-width: 721px) {
+    #bmo-calculator .score-result {
+        margin-top: 132px;
+    }
 }
 
 /* SLIDERS */
@@ -133,7 +351,6 @@ input[type="range"] {
     cursor: pointer;
 }
 
-
 /* RESULTATER */
 
 .score-result {
@@ -142,7 +359,6 @@ input[type="range"] {
     border-radius: 12px;
     padding: 18px;
     margin: 22px 0 16px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -157,7 +373,6 @@ input[type="range"] {
 .score-result small {
     font-size: 16px;
 }
-
 
 /* MELLEMREGNINGER */
 
@@ -180,7 +395,6 @@ summary {
     font-weight: bold;
     overflow-wrap: anywhere;
 }
-
 
 /* MATEMATISKE FORMLER */
 
@@ -218,7 +432,6 @@ summary {
     padding-top: 3px;
 }
 
-
 /* KNAPPER */
 
 button, input, select {
@@ -251,7 +464,6 @@ button:disabled {
     outline: 3px solid var(--orange);
     outline-offset: 3px;
 }
-
 
 /* SØGNING OG FILTRERING */
 
@@ -301,8 +513,7 @@ button:disabled {
     margin-bottom: 10px;
 }
 
-
-/* ANMELDELSESTABEL */
+/*  ANMELDELSESTABEL */
 
 .table-scroll {
     overflow-x: auto;
@@ -357,8 +568,9 @@ tbody tr:hover {
     padding: 4px;
 }
 
-
-/* SIDESKIFT I TABELLEN */
+/* ==========================================
+   SIDESKIFT I TABEL
+   ========================================== */
 
 .pagination {
     display: flex;
@@ -368,8 +580,9 @@ tbody tr:hover {
     margin: 16px 0;
 }
 
-
-/* VÆGTFORDELING */
+/* ==========================================
+   VÆGTFORDELING
+   ========================================== */
 
 .weight-item {
     margin: 12px 0;
@@ -410,8 +623,28 @@ tbody tr:hover {
     background-color: #C58F76;
 }
 
+/* ==========================================
+   TOP 3 DIAGRAMMER
+   ========================================== */
 
-/* DETALJEVISNING */
+.diagrammer {
+    display: flex;
+    gap: 20px;
+}
+
+.diagram {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.diagram canvas {
+    width: 100%;
+}
+
+/* ==========================================
+   DETALJEVISNING
+   ========================================== */
 
 dialog {
     width: min(520px, calc(100% - 32px));
@@ -421,235 +654,12 @@ dialog {
     border-radius: 16px;
     background-color: var(--paper);
     color: var(--ink);
-    padding: 24px;
+    padding: 28px;
 }
 
 dialog::backdrop {
     background-color: #30251E80;
 }
-
-.close-dialog {
-    margin-bottom: 20px;
-}
-
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 18px;
-    font-size: 14px;
-}
-
-
-/* MOBILTILPASNING */
-
-@media (max-width: 720px) {
-
-    .bmo-page {
-        padding: 14px;
-    }
-
-    .calculator-grid,
-    .filters {
-        grid-template-columns: 1fr;
-    }
-
-    .panel {
-        padding: 18px;
-    }
-
-    .calculator {
-        padding: 16px;
-    }
-
-    .intro {
-        padding-top: 22px;
-    }
-
-    .score-result strong {
-        font-size: 26px;
-    }
-
-    h2 {
-        font-size: 25px;
-    }
-
-}
-/* ==========================================
-   BMO-BASEN - SIDESTRUKTUR
-   ========================================== */
-
-.bmo-page {
-    max-width: 100%;
-    padding: 0;
-}
-
-
-/* INTRODUKTION */
-
-.intro {
-    background-color: var(--cream);
-    max-width: 100%;
-    margin: 0;
-    padding: 65px 24px 45px;
-    text-align: center;
-}
-
-
-/* LILLE TEKST OVER OVERSKRIFTEN */
-
-.intro .subtitle {
-    font-size: 20px;
-    font-weight: normal;
-    margin-bottom: 5px;
-}
-
-
-/* BMO-BASEN OVERSKRIFT */
-
-.intro h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(42px, 7vw, 64px);
-    font-weight: normal;
-    color: var(--orange);
-    letter-spacing: 0;
-    margin-bottom: 30px;
-}
-
-
-/* FORKLARENDE TEKST */
-
-.intro-text {
-    max-width: 605px;
-    margin: 0 auto;
-    text-align: left;
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-.intro-text p {
-    margin-bottom: 30px;
-}
-
-.intro-text ul {
-    padding-left: 32px;
-    margin-top: -20px;
-    margin-bottom: 0;
-}
-
-
-/* SIDENS SEKTIONER */
-
-.panel {
-    max-width: 1200px;
-    margin: 50px auto;
-    padding: 30px;
-    background-color: #FFFFFF;
-    border: none;
-    border-radius: 0;
-}
-
-
-/* CENTREREDE OVERSKRIFTER */
-
-.panel > h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 36px;
-    font-weight: normal;
-    text-align: center;
-    color: var(--orange);
-}
-
-.panel > p {
-    text-align: center;
-}
-
-
-
-
-/* BEREGNERNE */
-
-.calculator {
-    background-color: var(--cream);
-}
-
-
-/* DET NØRDEDE HJØRNE */
-
-#noerdede-hjoerne {
-    background-color: var(--cream);
-    max-width: 100%;
-    margin-bottom: 0;
-    padding: 60px max(24px, calc((100% - 1140px) / 2));
-}
-
-#noerdede-hjoerne .calculator {
-    background-color: #FFFFFF;
-}
-
-
-/* MOBILTILPASNING */
-
-@media (max-width: 720px) {
-
-    .intro {
-        padding: 40px 20px;
-    }
-
-    .intro-text {
-        font-size: 16px;
-    }
-
-    .panel {
-        padding: 20px;
-        margin: 25px auto;
-    }
-
-    .panel > h2 {
-        font-size: 28px;
-    }
-
-    #noerdede-hjoerne {
-        padding: 40px 20px;
-    }
-
-}
-/* ==========================================
-   JUSTERING AF BMO- OG KIT-BEREGNERE
-   ========================================== */
-
-@media (min-width: 721px) {
-
-    #bmo-calculator .score-result {
-        margin-top: 132px;
-    }
-
-}
-
-#bmo-calculator,
-#kit-calculator {
-    display: flex;
-    flex-direction: column;
-}
-
-#bmo-reset,
-#kit-reset {
-    margin-top: auto;
-    align-self: flex-start;
-}
-
-
-/* ==========================================
-   DESIGN AF DETALJEVINDUE
-   ========================================== */
-
-#review-dialog {
-    padding: 28px;
-}
-
-/* Placering af luk-knappen */
 
 #review-dialog form {
     display: flex;
@@ -660,8 +670,6 @@ footer {
     margin-bottom: 10px;
 }
 
-/* Bageriets navn */
-
 #detail-title {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 36px;
@@ -669,9 +677,6 @@ footer {
     color: var(--orange);
     margin-bottom: 24px;
 }
-
-
-/* Instagram-knap */
 
 #detail-link:not([hidden]) {
     display: block;
@@ -689,106 +694,43 @@ footer {
     background-color: #963612;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ==========================================
-   FÆLLES NAVIGATION
+   FOOTER
    ========================================== */
 
-.header {
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #E4DACB;
-    font-family: Arial, sans-serif;
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 18px;
+    font-size: 14px;
 }
 
-/* NAVIGATIONENS PLACERING */
-
-.header .navigation {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 22px 30px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-}
-
-/* LOGO */
-
-.header .logo {
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #30251E;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.header .logo span {
-    color: #B84217;
-}
-
-/* NAVIGATIONSLINKS */
-
-.header .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.header .nav-links a {
-    color: #30251E;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 8px 0;
-    border-bottom: 2px solid transparent;
-
-    transition: color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-/* HOVER-EFFEKT */
-
-.header .nav-links a:hover {
-    color: #B84217;
-}
-
-/* AKTIV SIDE */
-
-.header .nav-links a.active {
-    color: #B84217;
-    border-bottom-color: #B84217;
-    font-weight: bold;
-}
-
-/* MOBILTILPASNING */
+/* ==========================================
+   MOBILTILPASNING
+   ========================================== */
 
 @media (max-width: 900px) {
 
+    .header {
+        padding: 20px 3%;
+    }
+
     .header .navigation {
-        flex-direction: column;
-        gap: 16px;
-        padding: 20px;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 14px;
+    }
+
+    .header .logo {
+        grid-row: 1;
+    }
+
+    .nav-left {
+        grid-row: 2;
+    }
+
+    .nav-right {
+        grid-row: 3;
     }
 
     .header .nav-links {
@@ -797,41 +739,57 @@ footer {
         gap: 12px 20px;
     }
 
-    .header .nav-links a {
-        font-size: 14px;
+    .header .logo a {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 720px) {
+
+    .hero {
+        min-height: 750px;
     }
 
-    .header .logo {
-        font-size: 22px;
+    .hero .intro {
+        padding: 190px 20px 50px;
     }
 
-}
-/* Top 3 diagrammer */
+    .hero .intro-text {
+        font-size: 16px;
+    }
 
-.diagrammer {
-    display: flex;
-    gap: 20px;
-}
+    .calculator-grid,
+    .filters {
+        grid-template-columns: 1fr;
+    }
 
-.diagram {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-}
-/* Top 3 diagrammer */
+    .panel {
+        padding: 20px;
+        margin: 25px auto;
+    }
 
-.diagrammer {
-    display: flex;
-    gap: 20px;
-}
+    .panel > h2 {
+        font-size: 28px;
+    }
 
-.diagram {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-}
+    .calculator {
+        padding: 16px;
+    }
 
-.diagram canvas {
-    width: 100%;
-}
+    .score-result strong {
+        font-size: 26px;
+    }
 
+    .diagrammer {
+        flex-direction: column;
+    }
+
+    #noerdede-hjoerne {
+        padding: 40px 20px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+}
