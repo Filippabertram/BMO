@@ -874,8 +874,7 @@ fetch(API_URL)
         new Chart(document.getElementById("bedsteCafe"), {
             type: "bar",
             data: {
-                labels: top3.map(cafe => cafe.location_name),
-                datasets: [{
+                labels: top3.map(cafe => [cafe.location_name, " "]),                datasets: [{
                     label: "Bedømmelse",
                     data: top3.map(cafe => Number(cafe.bmo_score)),
                     backgroundColor: "orange"
@@ -894,8 +893,7 @@ fetch(API_URL)
         new Chart(document.getElementById("billigsteCafe"), {
             type: "bar",
             data: {
-                labels: top3.map(cafe => cafe.location_name),
-            datasets:[{
+                labels: top3.map(cafe => [cafe.location_name, " "]),            datasets:[{
                 label: "Pris i kr.",
             data: top3.map(cafe => Number (cafe.bmo_price)),
             backgroundColor: "orange"
@@ -904,6 +902,7 @@ fetch(API_URL)
     }
         });
     });
+
 fetch(API_URL)
     .then(response =>response.json())
     .then(data => {
@@ -926,8 +925,7 @@ fetch(API_URL)
         new Chart(document.getElementById("bedsteOst"), {
             type: "bar",
             data: {
-                labels: top3.map(ost => ost.navn.split("fra")),
-                datasets: [{
+                labels: top3.map(ost => ost.navn.split(" fra ")),                datasets: [{
                     label: "Bedømmelse",
                     data: top3.map(ost => ost.score.toFixed(2)),
                     backgroundColor: "orange"
