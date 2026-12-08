@@ -568,7 +568,7 @@ function loadReviews() {
         })
         .then(data => {
             if (!Array.isArray(data)) {
-                throw new Error("dataformat ikke tilgængelig");
+                throw new Error("ikke tilgængelig");
             }
 
             reviews = data;
@@ -592,9 +592,9 @@ function loadReviews() {
             renderReviews();
 
             getElement("data-source").textContent =
-                "Kunne ikke hente anmeldelser. Kontrollér serverforbindelsen.";
+                "Kunne ikke hente anmeldelser.";
 
-            showTableMessage("Anmeldelserne er midlertidigt utilgængelige.");
+            showTableMessage("Anmeldelserne er ikke tilgængelige.");
 
             return false;
         })
