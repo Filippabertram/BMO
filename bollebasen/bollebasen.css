@@ -1,4 +1,5 @@
-/* Generelt */
+
+/* GENERELT */
 
 * {
     box-sizing: border-box;
@@ -29,42 +30,29 @@ h1, h2, h3, h4 {
     margin: 0 0 12px;
 }
 
-h1 {
-    font-size: 42px;
-}
-
-h2 {
-    font-size: 28px;
-    color: #ff6136;
-}
-
-h3 {
-    font-size: 23px;
-}
+h1 { font-size: 42px; }
+h2 { font-size: 28px; color: #ff6136; }
+h3 { font-size: 23px; }
 
 p {
     margin: 0 0 16px;
 }
 
-a {
-    color: #ff6136;
-}
+a { color: #ff6136; }
+.muted { color: #68635d; }
+.small { font-size: 14px; }
 
-.muted {
-    color: #68635d;
-}
 
-.small {
-    font-size: 14px;
-}
-
-/* Navigation */
+/* NAVIGATION */
 
 .header {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     z-index: 10;
     padding: 35px 5%;
+    background: transparent;
 }
 
 .navigation {
@@ -86,16 +74,11 @@ a {
     padding: 0;
 }
 
-.nav-left {
-    justify-content: flex-start;
-}
-
-.nav-right {
-    justify-content: flex-end;
-}
+.nav-left { justify-content: flex-start; }
+.nav-right { justify-content: flex-end; }
 
 .nav-links a {
-    color: black;
+    color: white;
     text-decoration: none;
     text-transform: uppercase;
     font-size: 14px;
@@ -109,11 +92,13 @@ a {
     padding-bottom: 10px;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.logo a:hover {
     opacity: 0.6;
 }
 
-/* Logo */
+
+/* LOGO */
 
 .logo {
     position: absolute;
@@ -124,7 +109,7 @@ a {
 }
 
 .logo a {
-    color: #242424;
+    color: white;
     text-decoration: none;
     text-transform: uppercase;
     font-size: 18px;
@@ -132,16 +117,14 @@ a {
     letter-spacing: 4px;
 }
 
-.logo a:hover {
-    opacity: 0.6;
-}
 
-/* Introduktion */
+/* HERO - ENS HØJDE PÅ ALLE SIDER */
 
 .hero {
     position: relative;
     width: 100%;
-    min-height: 440px;
+    height: 78vh;
+    min-height: 620px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -170,7 +153,7 @@ a {
     z-index: 2;
     width: 100%;
     margin: 0;
-    padding: 45px 24px;
+    padding: 110px 24px 45px;
     color: white;
     text-align: center;
 }
@@ -205,7 +188,8 @@ a {
     margin-bottom: 20px;
 }
 
-/* Sektioner */
+
+/* SEKTIONER */
 
 .panel {
     width: 90%;
@@ -223,7 +207,8 @@ a {
     text-align: center;
 }
 
-/* Beregnere */
+
+/* BEREGNERE */
 
 .calculator-grid {
     display: grid;
@@ -254,7 +239,8 @@ a {
     }
 }
 
-/* Sliders */
+
+/* SLIDERS */
 
 .rating-group {
     display: grid;
@@ -264,12 +250,12 @@ a {
     margin: 15px 0;
 }
 
-.rating-group label {
+.rating-group label,
+.rating-group output {
     font-weight: bold;
 }
 
 .rating-group output {
-    font-weight: bold;
     text-align: right;
 }
 
@@ -280,7 +266,8 @@ input[type="range"] {
     cursor: pointer;
 }
 
-/* Resultater */
+
+/* RESULTATER */
 
 .score-result {
     background-color: #ff6136;
@@ -303,7 +290,8 @@ input[type="range"] {
     font-size: 16px;
 }
 
-/* Mellemregninger */
+
+/* MELLEMREGNINGER */
 
 summary {
     cursor: pointer;
@@ -325,7 +313,8 @@ summary {
     overflow-wrap: anywhere;
 }
 
-/* Formler */
+
+/* FORMLER */
 
 .formula {
     background-color: #f8f5ef;
@@ -361,7 +350,8 @@ summary {
     padding-top: 3px;
 }
 
-/* Knapper */
+
+/* KNAPPER */
 
 button, input, select {
     font: inherit;
@@ -395,7 +385,8 @@ button:disabled {
     outline-offset: 3px;
 }
 
-/* Søgning og filtre */
+
+/* SØGNING OG FILTRE */
 
 .filters {
     display: grid;
@@ -443,7 +434,8 @@ button:disabled {
     margin-bottom: 10px;
 }
 
-/* Anmeldelsestabel */
+
+/* ANMELDELSESTABEL */
 
 .table-scroll {
     overflow-x: auto;
@@ -502,7 +494,8 @@ tbody tr:hover {
     margin: 16px 0;
 }
 
-/* Vægtfordeling */
+
+/* VÆGTFORDELING */
 
 .weight-item {
     margin: 12px 0;
@@ -524,7 +517,8 @@ tbody tr:hover {
     background-color: #ff6136;
 }
 
-/* Diagrammer */
+
+/* DIAGRAMMER */
 
 .diagrammer {
     display: flex;
@@ -549,7 +543,8 @@ tbody tr:hover {
     width: 100%;
 }
 
-/* Detaljevindue */
+
+/* DETALJEVINDUE */
 
 dialog {
     width: calc(100% - 32px);
@@ -598,7 +593,8 @@ dialog::backdrop {
     background-color: #d94c27;
 }
 
-/* Footer */
+
+/* FOOTER */
 
 .footer {
     padding: 60px 20px;
@@ -635,7 +631,8 @@ dialog::backdrop {
     opacity: 0.6;
 }
 
-/* Mobil */
+
+/* TABLET */
 
 @media (max-width: 900px) {
 
@@ -673,14 +670,18 @@ dialog::backdrop {
     }
 }
 
+
+/* MOBIL */
+
 @media (max-width: 720px) {
 
     .hero {
+        height: 500px;
         min-height: 500px;
     }
 
     .hero .intro {
-        padding: 35px 20px;
+        padding: 110px 20px 35px;
     }
 
     .hero .intro h1 {
