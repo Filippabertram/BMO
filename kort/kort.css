@@ -7,6 +7,9 @@
     box-sizing: border-box;
 }
 
+h1{
+    color: #ff603f;
+}
 body {
     font-family: Arial, sans-serif;
     background-color: #f8f5ef;
@@ -25,6 +28,7 @@ main {
 /* Navigation */
 
 .header {
+    color: #ff603f;
     position: relative;
     width: 100%;
     z-index: 10;
