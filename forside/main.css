@@ -361,27 +361,47 @@ h2{
 
 @media (max-width: 768px) {
 
-    .hero {
-        height: 75vh;
-        min-height: 500px;
-    }
 
     .header {
         padding: 25px 3%;
     }
 
-    .nav-links {
-        gap: 10px;
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
     }
 
-    .nav-links a {
-        font-size: 9px;
-        letter-spacing: 0;
+    .logo {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: -1;
     }
 
     .logo a {
-        font-size: 9px;
-        letter-spacing: 0;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        color: white;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+
+    .hero {
+        height: 75vh;
+        min-height: 500px;
     }
 
     .hero-logo {
@@ -389,7 +409,6 @@ h2{
         height: 170px;
     }
 
-    /* BAGERIER PÅ MOBIL */
 
     .best-bakeries {
         padding: 65px 6% 55px;
@@ -420,7 +439,6 @@ h2{
         font-size: 21px;
     }
 
-    /* INTRO OG COMMUNITY */
 
     .intro,
     .community {
@@ -432,16 +450,23 @@ h2{
         font-size: 28px;
     }
 
-    /* BILLEDEGALLERI PÅ MOBIL */
+    .intro p:last-child,
+    .community-text p {
+        font-size: 15px;
+    }
+
 
     .bmo-gallery {
         grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        margin-left: 0;
         gap: 6px;
         padding: 20px 5px 35px;
     }
 
-    .gallery-item {
-        aspect-ratio: 1 / 1;
+    .footer-links {
+        gap: 15px;
     }
-
 }
+
+

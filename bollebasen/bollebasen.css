@@ -632,7 +632,7 @@ dialog::backdrop {
 }
 
 
-/* TABLET */
+/* MOBIL */
 
 @media (max-width: 900px) {
 
@@ -653,35 +653,37 @@ dialog::backdrop {
         order: -1;
     }
 
+    .logo a {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
     .nav-links {
-        width: auto;
+        width: 100%;
         gap: 12px;
         justify-content: center;
         flex-wrap: wrap;
     }
 
     .nav-links a {
+        font-size: 14px;
+        color: white;
         letter-spacing: 1px;
         font-weight: 600;
     }
-
-    .logo a {
-        font-size: 14px;
-    }
 }
 
+@media (max-width: 768px) {
 
-/* MOBIL */
 
-@media (max-width: 720px) {
 
     .hero {
-        height: 500px;
+        height: auto;
         min-height: 500px;
     }
 
     .hero .intro {
-        padding: 110px 20px 35px;
+        padding: 180px 20px 35px;
     }
 
     .hero .intro h1 {
@@ -689,8 +691,9 @@ dialog::backdrop {
     }
 
     .hero .intro-text {
-        font-size: 16px;
+        font-size: 15px;
     }
+
 
     .calculator-grid,
     .filters {
@@ -711,13 +714,19 @@ dialog::backdrop {
         padding: 16px;
     }
 
+    #bmo-calculator .score-result {
+        margin-top: 22px;
+    }
+
     .score-result strong {
         font-size: 26px;
     }
 
+
     .diagrammer {
         flex-direction: column;
     }
+
 
     .footer-links {
         gap: 15px;
