@@ -228,6 +228,12 @@ body {
 
 
 /* ANMELDELSESNOTER */
+/*
+AI-erklæring:
+AI er anvendt som hjælp til udvikling og styling
+af Post-it-noternes visuelle udtryk, herunder
+farver, skygger, placering og rotation.
+*/
 
 .note-card {
     position: relative;
