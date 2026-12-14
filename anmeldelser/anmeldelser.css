@@ -17,7 +17,7 @@ body {
 /* NAVIGATION */
 
 .header {
-    position: absolute;
+    position: relative;
     top: 0;
     left: 0;
     width: 100%;
@@ -100,7 +100,7 @@ body {
 
 .review-intro {
     text-align: center;
-    padding: 115px 20px 65px;
+    padding: 0 20px 65px;
     max-width: 1100px;
     margin: auto;
 }
@@ -536,36 +536,124 @@ body {
     .note-two {
         transform: rotate(2deg);
     }
+    /* MOBIL */
 
-    /* EKSTRA POST-IT PÅ MOBIL */
+    @media (max-width: 768px) {
 
-    .extra-note {
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        width: min(100%, 280px);
+
+        .header {
+            position: relative;
+            padding: 25px 3%;
+        }
+
+        .navigation {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .logo {
+            position: static;
+            transform: none;
+            width: 100%;
+            order: -1;
+        }
+
+        .logo a {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            width: 100%;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: #242424;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+
+        .review-intro {
+            padding: 0 6% 35px;
+        }
+
+        .review-intro h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .review-intro p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+
+        .board-section {
+            padding: 20px 4% 60px;
+        }
+
+        .corkboard {
+            min-height: auto;
+            padding: 55px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        .review-link,
+        .note-link,
+        .extra-note,
+        .note-andersen {
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            bottom: auto;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .review-card,
+        .note-card {
+            width: 100%;
+        }
+
+        .review-one,
+        .review-three,
+        .review-four,
+        .note-one,
+        .note-three {
+            transform: rotate(-2deg);
+        }
+
+        .review-two,
+        .note-two {
+            transform: rotate(2deg);
+        }
+
+        .little-note {
+            position: relative;
+            bottom: auto;
+            right: auto;
+            margin: 5px auto;
+        }
+
+        .polaroid-image {
+            height: 200px;
+        }
+
+        .footer-links {
+            gap: 15px;
+        }
     }
-
-    .note-andersen {
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        width: min(100%, 280px);
-    }
-
-    .little-note {
-        position: relative;
-        bottom: auto;
-        right: auto;
-        margin: 5px auto;
-    }
-
-    .polaroid-image {
-        height: 200px;
-    }
-
 }

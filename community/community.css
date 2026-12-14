@@ -347,44 +347,71 @@ body {
 }
 
 
+
 /* MOBIL */
 
 @media (max-width: 768px) {
 
-    .community-hero {
-        height: 75vh;
-        min-height: 500px;
-    }
 
     .header {
         padding: 25px 3%;
     }
 
-    .nav-links {
-        gap: 10px;
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
     }
 
-    .nav-links a {
-        font-size: 9px;
-        letter-spacing: 0;
+    .logo {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: -1;
     }
 
     .logo a {
-        font-size: 9px;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        color: white;
         letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+
+    .community-hero {
+        height: auto;
+        min-height: 500px;
     }
 
     .hero-content {
-        padding: 0 7%;
+        padding: 180px 7% 50px;
     }
 
     .hero-content h1 {
-        font-size: 45px;
+        font-size: 40px;
     }
 
     .hero-content > p:not(.eyebrow) {
         font-size: 16px;
     }
+
+    .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
 
     .suggestion {
         padding: 60px 6%;
@@ -393,6 +420,11 @@ body {
     .suggestion h2 {
         font-size: 28px;
     }
+
+    .suggestion-description {
+        font-size: 15px;
+    }
+
 
     .suggestion-form {
         padding: 20px;
@@ -403,10 +435,15 @@ body {
         gap: 15px;
     }
 
+
     .how-it-works {
         grid-template-columns: 1fr;
         gap: 40px;
         margin-bottom: 50px;
     }
 
+
+    .footer-links {
+        gap: 15px;
+    }
 }
