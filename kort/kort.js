@@ -137,13 +137,25 @@ function initMap() {
 
         const comma = firstLine.indexOf(",");
 
+
         if (comma !== -1) {
-            area = firstLine
-                .substring(comma + 1)
-                .split(/:|\(/)[0]
-                .replace(/\d+(?:[,.]\d+)?\s*\/\s*6.*/, "")
-                .trim();
+            area = firstLine.substring(comma + 1).trim();
+
+            if (area.includes(";")) {
+                area = area.split(";")[0];
+            }
+
+            if (area.includes("|")) {
+                area = area.split("|")[0];
+            }
+
+            if (area.includes("(")) {
+                area = area.split("(")[0];
+            }
+
+            area = area.trim();
         }
+
 
         return {
             rating: rating,
@@ -195,13 +207,16 @@ function initMap() {
     }
 
 
-    // Alternative stavemåder
+
+// Alternative stavemåder
     function normalizeSearch(text) {
-        return text.toLowerCase()
-            .replace(/\bkbh\b/g, "københavn")
-            .replace(/\bcopenhagen\b/g, "københavn")
-            .replace(/århus/g, "aarhus")
-            .trim();
+        text = text.toLowerCase();
+
+        text = text.replaceAll("kbh", "københavn");
+        text = text.replaceAll("copenhagen", "københavn");
+        text = text.replaceAll("århus", "aarhus");
+
+        return text.trim();
     }
 
 

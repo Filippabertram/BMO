@@ -102,7 +102,7 @@ function setupCalculator(mode, ids, weights) {
         getElement(mode + "-penalty").textContent =
             formatNumber(result.penalty, 3);
 
-        // Vis formlen med de valgte karakterer
+        // Vis formlen med de valgte karaktere
         const terms = [];
 
         ratings.forEach(function(rating, index) {

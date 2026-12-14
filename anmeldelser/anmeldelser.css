@@ -232,7 +232,7 @@ body {
 AI-erklæring:
 AI er anvendt som hjælp til udvikling og styling
 af Post-it-noternes visuelle udtryk, herunder
-farver, skygger, placering og rotation.
+farver, skygger, placering, tegnestifter, tape og rotation.
 */
 
 .note-card {
@@ -463,39 +463,70 @@ farver, skygger, placering og rotation.
 }
 
 
+
 /* MOBIL */
 
 @media (max-width: 768px) {
 
+    /* NAVIGATION */
+
     .header {
+        position: relative;
         padding: 25px 3%;
     }
 
-    .nav-links {
-        gap: 8px;
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
     }
 
-    .nav-links a {
-        font-size: 9px;
-        letter-spacing: 0;
+    .logo {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: -1;
     }
 
     .logo a {
-        font-size: 10px;
-        letter-spacing: 1px;
+        font-size: 14px;
+        letter-spacing: 1.5px;
     }
 
+    .nav-links {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        color: #242424;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+
+    /* INTRO */
+
     .review-intro {
-        padding: 100px 8% 35px;
+        padding: 0 6% 35px;
     }
 
     .review-intro h1 {
-        font-size: 29px;
+        font-size: 32px;
+        margin-bottom: 20px;
     }
 
     .review-intro p {
         font-size: 15px;
+        line-height: 1.8;
     }
+
+
+    /* OPSLAGSTAVLE */
 
     .board-section {
         padding: 20px 4% 60px;
@@ -504,25 +535,25 @@ farver, skygger, placering og rotation.
     .corkboard {
         min-height: auto;
         padding: 55px 20px;
-
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 35px;
-
         background-size: cover;
         background-position: center;
     }
 
     .review-link,
-    .note-link {
+    .note-link,
+    .extra-note,
+    .note-andersen {
         position: relative;
         top: auto;
         left: auto;
         right: auto;
         bottom: auto;
-
-        width: min(100%, 280px);
+        width: 100%;
+        max-width: 280px;
     }
 
     .review-card,
@@ -542,124 +573,22 @@ farver, skygger, placering og rotation.
     .note-two {
         transform: rotate(2deg);
     }
-    /* MOBIL */
 
-    @media (max-width: 768px) {
+    .little-note {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin: 5px auto;
+    }
 
-
-        .header {
-            position: relative;
-            padding: 25px 3%;
-        }
-
-        .navigation {
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .logo {
-            position: static;
-            transform: none;
-            width: 100%;
-            order: -1;
-        }
-
-        .logo a {
-            font-size: 14px;
-            letter-spacing: 1.5px;
-        }
-
-        .nav-links {
-            width: 100%;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            color: #242424;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
+    .polaroid-image {
+        height: 200px;
+    }
 
 
-        .review-intro {
-            padding: 0 6% 35px;
-        }
+    /* FOOTER */
 
-        .review-intro h1 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        .review-intro p {
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-
-        .board-section {
-            padding: 20px 4% 60px;
-        }
-
-        .corkboard {
-            min-height: auto;
-            padding: 55px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 35px;
-            background-size: cover;
-            background-position: center;
-        }
-
-
-        .review-link,
-        .note-link,
-        .extra-note,
-        .note-andersen {
-            position: relative;
-            top: auto;
-            left: auto;
-            right: auto;
-            bottom: auto;
-            width: 100%;
-            max-width: 280px;
-        }
-
-        .review-card,
-        .note-card {
-            width: 100%;
-        }
-
-        .review-one,
-        .review-three,
-        .review-four,
-        .note-one,
-        .note-three {
-            transform: rotate(-2deg);
-        }
-
-        .review-two,
-        .note-two {
-            transform: rotate(2deg);
-        }
-
-        .little-note {
-            position: relative;
-            bottom: auto;
-            right: auto;
-            margin: 5px auto;
-        }
-
-        .polaroid-image {
-            height: 200px;
-        }
-
-        .footer-links {
-            gap: 15px;
-        }
+    .footer-links {
+        gap: 15px;
     }
 }
