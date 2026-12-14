@@ -86,35 +86,40 @@
                 du bare synes, vi skal prøve.
             </p>
 
-
             <!-- FORMULAR -->
-            <form class="suggestion-form">
+            <form class="suggestion-form" id="suggestionForm">
 
                 <div class="form-row">
 
-                    <input type="text"
-                           placeholder="Navn på bageri eller café"
-                           required>
+                    <input
+                            type="text"
+                            id="bakeryName"
+                            placeholder="Navn på bageri eller café"
+                            required
+                    >
 
-                    <select required>
+                    <select id="city" required>
                         <option value="" disabled selected>Vælg by</option>
-                        <option>København</option>
-                        <option>Aarhus</option>
-                        <option>Aalborg</option>
-                        <option>Odense</option>
-                        <option>Anden by</option>
+                        <option value="København">København</option>
+                        <option value="Aarhus">Aarhus</option>
+                        <option value="Aalborg">Aalborg</option>
+                        <option value="Odense">Odense</option>
+                        <option value="Anden by">Anden by</option>
                     </select>
 
                 </div>
 
                 <textarea
+                        id="description"
                         placeholder="Fortæl os, hvorfor vi skal besøge stedet ..."
-                        required>
-                </textarea>
+                        required
+                ></textarea>
 
                 <button type="submit" class="button">
                     Send dit forslag →
                 </button>
+
+                <p id="successMessage"></p>
 
             </form>
 
@@ -168,5 +173,6 @@
 
 </footer>
 
+<script src="community.js"></script>
 </body>
 </html>

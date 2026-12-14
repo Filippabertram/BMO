@@ -1,42 +1,26 @@
-const express = require("express");
-const mysql = require("mysql2");
 
-const app = express();
+const suggestionForm = document.querySelector("#suggestionForm");
 
-const connection = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "Sunshine12345",
-    database: "bolle_med_ost"
-});
+suggestionForm.addEventListener("submit", function(event) {
 
-connection.connect((err) => {
-    if (err) {
-        console.error("Fejl ved forbindelse:", err.message);
-        return;
-    }
+    event.preventDefault();
 
-    console.log("Forbundet til MySQL!");
+    const name = document.querySelector("#bakeryName").value;
+    const city = document.querySelector("#city").value;
+    const description = document.querySelector("#description").value;
 
-    const config = {
-        type: 'bar',
-        data: data,
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    position: 'top',
-                },
-                title: {
-                    display: true,
-                    text: 'Chart.js Bar Chart'
-                }
-            }
-        },
+    const suggestion = {
+        name: name,
+        city: city,
+        description: description
     };
 
+    console.log("Nyt BMO-forslag:", suggestion);
 
-    app.listen(3000, () => {
-        console.log("Server kører på port 3000");
-    });
+    document.querySelector("#successMessage").textContent =
+        "Tak for dit forslag! Vi glæder os til at prøve stedet.";
+
+    suggestionForm.reset();
+
 });
+
